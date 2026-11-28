@@ -1,181 +1,97 @@
-/* ===========================
+/* =========================================================
    PROGRESS — completion marks + "Mark lesson complete" bar
-=========================== */
+   Works with the course navigation built by course-content.js.
+========================================================= */
 
-/* ---------- unit list ---------- */
+/* ---------- unit progress bar (inside each unit button) ---------- */
 
-.unit-list .unit{
-    position:relative;
-    padding-right:64px;
-    padding-bottom:22px;
+.unit-bar {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 8px;
+    height: 4px;
+    border-radius: 4px;
+    background: rgba(30, 58, 138, .15);
+    overflow: hidden;
 }
 
-.unit-list .unit[data-progress]:not([data-progress=""])::after{
-    content:attr(data-progress);
+.unit.active .unit-bar { background: rgba(255, 255, 255, .25); }
 
-    position:absolute;
-    right:12px;
-    top:14px;
-
-    font-size:.68rem;
-    font-weight:700;
-
-    padding:2px 8px;
-    border-radius:999px;
-
-    background:rgba(30,58,138,.12);
-    color:#1E3A8A;
+.unit-bar::after {
+    content: "";
+    display: block;
+    height: 100%;
+    width: var(--p, 0%);
+    border-radius: 4px;
+    background: linear-gradient(90deg, #6A4CF5, #2AD4E6);
+    transition: width .6s cubic-bezier(.2, .8, .2, 1);
 }
 
-.unit-list .unit.active[data-progress]:not([data-progress=""])::after{
-    background:rgba(255,255,255,.22);
-    color:white;
+.unit.active .unit-bar::after { background: #BEFF62; }
+
+/* ---------- completed lessons ---------- */
+
+.lesson.lesson-done:not(.lesson-unit-test)::after {
+    content: "✓";
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: inline-grid;
+    place-items: center;
+    font-size: .7rem;
+    font-weight: 800;
+    background: #BEFF62;
+    color: #111827;
 }
 
-.unit-list .unit.unit-done::after{
-    content:"✓ " attr(data-progress);
-    background:#BEFF62;
-    color:#111827;
+.lesson.active.lesson-done::after {
+    background: #111827;
+    color: #BEFF62;
 }
 
-.unit-bar{
-    position:absolute;
-    left:16px;
-    right:16px;
-    bottom:8px;
+/* ---------- unit test entry ---------- */
 
-    height:4px;
-    border-radius:4px;
-
-    background:rgba(30,58,138,.15);
-    overflow:hidden;
+.lesson-unit-test {
+    margin-top: 4px;
+    padding-top: 12px;
+    border-top: 1px dashed rgba(255, 255, 255, .25);
+    border-radius: 0 0 12px 12px;
+    background: transparent;
 }
 
-.unit.active .unit-bar{
-    background:rgba(255,255,255,.25);
+.lesson-unit-test:hover { background: rgba(255, 255, 255, .12); }
+
+.lesson-unit-test .lut-icon {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    display: inline-grid;
+    place-items: center;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #6A4CF5, #2AD4E6);
+    color: white;
+    font-size: .9rem;
+    font-weight: 800;
 }
 
-.unit-bar::after{
-    content:"";
-    display:block;
+.lesson-unit-test.lesson-done .lut-icon { background: #BEFF62; color: #111827; }
 
-    height:100%;
-    width:var(--p, 0%);
-
-    border-radius:4px;
-    background:linear-gradient(90deg, #6A4CF5, #2AD4E6);
-
-    transition:width .6s cubic-bezier(.2,.8,.2,1);
+.lesson-unit-test .lut-text {
+    display: flex;
+    flex-direction: column;
+    font-weight: 600;
+    color: white;
 }
 
-.unit.active .unit-bar::after{
-    background:#BEFF62;
+.lesson-unit-test .lut-text small {
+    font-size: .72rem;
+    font-weight: 400;
+    opacity: .8;
 }
 
-/* ---------- lesson flyout ---------- */
-
-.lesson-sidebar .lesson.lesson-done{
-    position:relative;
-    padding-right:36px;
-}
-
-.lesson-sidebar .lesson.lesson-done::after{
-    content:"✓";
-
-    position:absolute;
-    right:12px;
-    top:50%;
-    transform:translateY(-50%);
-
-    width:20px;
-    height:20px;
-    border-radius:50%;
-
-    display:flex;
-    align-items:center;
-    justify-content:center;
-
-    font-size:.7rem;
-    font-weight:800;
-
-    background:#BEFF62;
-    color:#111827;
-}
-
-.lesson-sidebar .lesson.active.lesson-done::after{
-    background:#111827;
-    color:#BEFF62;
-}
-
-.lesson-sidebar .lesson-unit-test{
-    display:flex;
-    align-items:center;
-    gap:10px;
-
-    margin-top:6px;
-    padding-top:14px;
-
-    border-top:1px dashed rgba(255,255,255,.25);
-    border-radius:0 0 12px 12px;
-
-    background:transparent;
-}
-
-.lesson-sidebar .lesson-unit-test:hover{
-    background:rgba(255,255,255,.12);
-    transform:none;
-}
-
-.lesson-sidebar .lesson.lesson-unit-test::after,
-.lesson-sidebar .lesson.lesson-unit-test.lesson-done::after{
-    display:none;   /* the entry has its own icon; no trailing check mark */
-}
-
-.lesson-sidebar .lesson.lesson-unit-test.lesson-done{
-    padding-right:12px;
-}
-
-.lesson-sidebar .lesson-unit-test .lut-icon{
-    width:28px;
-    height:28px;
-    flex-shrink:0;
-
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-
-    border-radius:8px;
-
-    background:linear-gradient(135deg, #6A4CF5, #2AD4E6);
-    color:white;
-
-    font-size:.9rem;
-    font-weight:800;
-}
-
-.lesson-sidebar .lesson-unit-test.lesson-done .lut-icon{
-    background:#BEFF62;
-    color:#111827;
-}
-
-.lesson-sidebar .lesson-unit-test .lut-text{
-    display:flex;
-    flex-direction:column;
-
-    font-weight:600;
-    color:white;
-}
-
-.lesson-sidebar .lesson-unit-test .lut-text small{
-    font-size:.72rem;
-    font-weight:400;
-    opacity:.8;
-}
-
-.lesson-sidebar .lesson-unit-test.is-locked{
-    opacity:.55;
-    cursor:default;
-}
+.lesson-unit-test.is-locked { opacity: .55; }
 
 /* ---------- "Mark lesson complete" bar ---------- */
 
@@ -186,8 +102,8 @@
     gap:18px;
     flex-wrap:wrap;
 
-    margin:56px 0 8px;
-    padding:22px 26px;
+    margin:40px 0 0;
+    padding:clamp(16px, 3vw, 22px) clamp(16px, 3vw, 26px);
 
     border-radius:18px;
     border:2px dashed #C7D2FE;

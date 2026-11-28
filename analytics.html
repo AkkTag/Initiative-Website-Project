@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#111827">
+    <title>Analytics · Constarration</title>
+    <meta name="description" content="Your AP Computer Science A progress, unit test results and recent activity.">
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="site.css">
+    <link rel="stylesheet" href="analytics.css">
+
+    <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+    <script defer src="firebase-init.js"></script>
+    <script defer src="site.js"></script>
+    <script defer src="auth.js"></script>
+    <script defer src="course-data.js"></script>
+    <script defer src="progress.js"></script>
+    <script defer src="analytics.js"></script>
+</head>
+<body data-requires-auth>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+    <div class="site-header-inner">
+        <a class="brand" href="dashboard.html">
+            <img src="assets/star-logo-128.png" alt="" width="34" height="32">
+            <span>Constarration</span>
+        </a>
+        <nav class="site-nav" aria-label="Main">
+            <a href="dashboard.html"><i class="fas fa-book-open" aria-hidden="true"></i><span>Learning</span></a>
+            <a href="analytics.html" aria-current="page"><i class="fas fa-chart-simple" aria-hidden="true"></i><span>Analytics</span></a>
+            <a href="profile.html"><i class="fas fa-user" aria-hidden="true"></i><span>Profile</span></a>
+        </nav>
+        <a class="header-user" href="profile.html" aria-label="Your profile">
+            <span class="header-user-name" data-auth-name></span>
+            <span class="avatar-chip" data-auth-avatar></span>
+        </a>
+    </div>
+</header>
+
+<main id="main" class="page-main" aria-busy="true">
+
+    <section class="page-head">
+        <span class="eyebrow">AP Computer Science A</span>
+        <h1>Your learning analytics</h1>
+        <p>See how far you've come, how your unit tests went, and what to tackle next.</p>
+    </section>
+
+    <!-- Headline numbers -->
+    <section class="stat-grid" aria-label="Summary">
+        <article class="stat-tile">
+            <h2 class="stat-label">Course progress</h2>
+            <p class="stat-value"><span id="stat-percent">0</span><small>%</small></p>
+            <div class="meter" aria-hidden="true"><span id="stat-percent-bar"></span></div>
+        </article>
+        <article class="stat-tile">
+            <h2 class="stat-label">Lessons completed</h2>
+            <p class="stat-value"><span id="stat-lessons">0</span><small> / <span id="stat-lessons-total">57</span></small></p>
+            <p class="stat-note" id="stat-lessons-note">Mark lessons complete as you finish them.</p>
+        </article>
+        <article class="stat-tile">
+            <h2 class="stat-label">Unit tests taken</h2>
+            <p class="stat-value"><span id="stat-tests">0</span><small> / <span id="stat-units-total">5</span> units</small></p>
+            <p class="stat-note" id="stat-tests-note">Finish a unit to unlock its test.</p>
+        </article>
+        <article class="stat-tile">
+            <h2 class="stat-label">Active days (last 14)</h2>
+            <p class="stat-value"><span id="stat-active-days">0</span><small> days</small></p>
+            <p class="stat-note" id="stat-streak">No streak yet.</p>
+        </article>
+    </section>
+
+    <div class="analytics-grid">
+
+        <!-- Progress by unit -->
+        <section class="panel unit-panel" aria-labelledby="units-title">
+            <div class="panel-head">
+                <h2 id="units-title">Progress by unit</h2>
+                <p>Lessons completed and best unit test score</p>
+            </div>
+            <ol class="unit-progress-list" id="unit-progress" role="list"></ol>
+        </section>
+
+        <div class="analytics-side">
+
+        <!-- Up next -->
+        <section class="panel next-panel" aria-labelledby="next-title">
+            <div class="panel-head">
+                <h2 id="next-title">Up next</h2>
+            </div>
+            <div id="next-lesson"></div>
+        </section>
+
+        <!-- Activity chart -->
+        <section class="panel activity-panel" aria-labelledby="activity-title">
+            <div class="panel-head">
+                <h2 id="activity-title">Lessons completed per day</h2>
+                <p id="activity-summary">Last 14 days</p>
+            </div>
+            <div class="bar-chart" id="activity-chart" role="img" aria-describedby="activity-table-caption"></div>
+            <details class="table-toggle">
+                <summary>Show as table</summary>
+                <table class="data-table" id="activity-table">
+                    <caption id="activity-table-caption">Lessons completed on each of the last 14 days</caption>
+                    <thead><tr><th scope="col">Day</th><th scope="col">Lessons completed</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+            </details>
+        </section>
+
+        <!-- Recent -->
+        <section class="panel recent-panel" aria-labelledby="recent-title">
+            <div class="panel-head">
+                <h2 id="recent-title">Recently completed</h2>
+            </div>
+            <ol class="recent-list" id="recent-list" role="list"></ol>
+        </section>
+
+        </div>
+
+    </div>
+
+</main>
+
+<footer class="site-footer">
+    <div class="site-footer-inner">
+        <div class="footer-brand">
+            <img src="assets/star-logo-128.png" alt="" width="40" height="38">
+            <div>
+                <strong>Constarration</strong>
+                <p>Lessons, practice and progress tracking for AP Computer Science A, with Starr by your side.</p>
+            </div>
+        </div>
+        <nav class="footer-links" aria-label="Footer">
+            <div>
+                <h2>Learn</h2>
+                <ul role="list">
+                    <li><a href="dashboard.html">Courses</a></li>
+                    <li><a href="course_content.html">AP Computer Science A</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2>Account</h2>
+                <ul role="list">
+                    <li><a href="analytics.html">Analytics</a></li>
+                    <li><a href="profile.html">Profile</a></li>
+                    <li><button type="button" data-action="sign-out">Sign out</button></li>
+                </ul>
+            </div>
+        </nav>
+    </div>
+    <div class="footer-bottom">
+        <span>&copy; <span data-year>2026</span> Constarration</span>
+        <a href="#main">Back to top</a>
+    </div>
+</footer>
+
+</body>
+</html>

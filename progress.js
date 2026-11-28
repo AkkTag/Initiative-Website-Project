@@ -1,18 +1,28 @@
-// =========================
+// =========================================================
 // PROGRESS — lesson and unit completion
-// =========================
+// =========================================================
 // Firestore is the source of truth for signed-in users. localStorage remains a
 // per-browser cache for guests/offline display, but guest data is never merged
 // into a signed-in account. Firestore Rules must restrict users/{uid}/appData.
+//
+// Events dispatched on document:
+//   progress:loaded        account data finished loading
+//   progress:lesson        { unit, lesson, wasNew, done, total, silent }
+//   progress:lesson-undone { unit, lesson }
+//   progress:unit          { unit, score, total, best, perfect }
+//   progress:reset
+//   progress:sync-error    { error }
 
 (function () {
+    "use strict";
+
     const STORAGE_KEY = "starr.progress.v1";
     const userStorageKey = uid => `starr.progress.${uid}.v1`;
     const emptyState = () => ({ lessons: {}, units: {} });
     const lessonKey = (unit, lesson) => `${unit}|${lesson}`;
     const hasCourse = typeof courseData !== "undefined";
     let data = readLocal();
-    let ready = Promise.resolve();
+    let ready = Promise.resolve(data);
     let refreshUI = () => {};
     let authUser = null;
     let authGeneration = 0;
@@ -49,6 +59,7 @@
 
     const Progress = {
         isLessonDone(unit, lesson) { return !!data.lessons[lessonKey(unit, lesson)]; },
+        lessonDoneAt(unit, lesson) { return data.lessons[lessonKey(unit, lesson)] || null; },
         lessonTotal(unit) { return hasCourse ? (courseData[unit]?.lessons.length || 0) : 0; },
         lessonsDone(unit) {
             if (!hasCourse || !courseData[unit]) return 0;
@@ -101,6 +112,35 @@
             const total = Progress.totalCourseLessons();
             return total ? Math.min(100, Math.round(Progress.totalCourseLessonsDone() / total * 100)) : 0;
         },
+        /** Completed lessons, newest first: [{ unit, lesson, at }] */
+        completedLessons() {
+            return Object.entries(data.lessons)
+                .map(([key, at]) => {
+                    const split = key.indexOf("|");
+                    return { unit: key.slice(0, split), lesson: key.slice(split + 1), at };
+                })
+                .filter(item => !hasCourse || courseData[item.unit]?.lessons.includes(item.lesson))
+                .sort((a, b) => b.at - a.at);
+        },
+        /** First lesson not yet completed, in course order (or null when all are done). */
+        nextIncomplete() {
+            if (!hasCourse) return null;
+            for (const unit of Object.keys(courseData)) {
+                const index = courseData[unit].lessons.findIndex(lesson => !Progress.isLessonDone(unit, lesson));
+                if (index !== -1) return { unit, index, lesson: courseData[unit].lessons[index] };
+            }
+            return null;
+        },
+        /** Consecutive days (ending today, or yesterday) with at least one completed lesson. */
+        streak() {
+            const key = date => `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
+            const days = new Set(Object.values(data.lessons).map(at => key(new Date(at))));
+            const cursor = new Date();
+            if (!days.has(key(cursor))) cursor.setDate(cursor.getDate() - 1);
+            let count = 0;
+            while (days.has(key(cursor))) { count++; cursor.setDate(cursor.getDate() - 1); }
+            return count;
+        },
         async reload() {
             await ready;
             refreshUI();
@@ -110,17 +150,21 @@
     };
     window.Progress = Progress;
 
-    // Auth initialization finishes before the dashboard's first progress render.
+    // Auth initialization finishes before the first progress render.
     if (window.firebaseAuth) {
         ready = new Promise(resolve => {
             let firstAuthEvent = true;
+            const settle = () => {
+                if (firstAuthEvent) { firstAuthEvent = false; resolve(data); }
+                emit("progress:loaded", {});
+            };
             window.firebaseAuth.onAuthStateChanged(async user => {
                 const generation = ++authGeneration;
                 authUser = user || null;
                 if (!user) {
                     data = readLocal();
                     refreshUI();
-                    if (firstAuthEvent) { firstAuthEvent = false; resolve(data); }
+                    settle();
                     return;
                 }
                 try {
@@ -142,10 +186,10 @@
                     emit("progress:sync-error", { error });
                 }
                 if (generation === authGeneration) refreshUI();
-                if (firstAuthEvent) { firstAuthEvent = false; resolve(data); }
+                settle();
             }, error => {
                 console.error("Could not determine Firebase sign-in state:", error);
-                if (firstAuthEvent) { firstAuthEvent = false; resolve(data); }
+                settle();
             });
         });
     }
@@ -153,67 +197,60 @@
     // =========================
     // Course page progress UI
     // =========================
-    const lessonContent = document.querySelector(".lesson-content");
-    if (!lessonContent || !hasCourse) return;
+    // Works with the course navigation built by course-content.js:
+    //   .unit[data-unit] > .unit-count, .unit-bar
+    //   .lesson[data-unit][data-lesson]
+    //   .lesson-unit-test[data-unit]
+    const lessonBody = document.querySelector(".lesson-body");
+    if (!lessonBody || !hasCourse) return;
 
-    const unitList = document.querySelector(".unit-list");
-    const flyout = document.querySelector(".lesson-sidebar");
+    const esc = text => (window.Site?.escapeHTML ? Site.escapeHTML(text) : String(text));
 
     function refreshUnits() {
-        if (!unitList) return;
-        unitList.querySelectorAll(".unit").forEach(unitElement => {
-            const name = unitElement.textContent.trim();
-            const done = Progress.lessonsDone(name);
-            const total = Progress.lessonTotal(name);
-            unitElement.classList.toggle("unit-done", !!Progress.unitResult(name));
-            unitElement.dataset.progress = total ? `${done}/${total}` : "";
-            let bar = unitElement.querySelector(".unit-bar");
-            if (!bar) {
-                bar = document.createElement("span");
-                bar.className = "unit-bar";
-                bar.setAttribute("aria-hidden", "true");
-                unitElement.appendChild(bar);
-            }
-            bar.style.setProperty("--p", total ? `${Math.round(done / total * 100)}%` : "0%");
+        document.querySelectorAll(".unit[data-unit]").forEach(button => {
+            const unit = button.dataset.unit;
+            const done = Progress.lessonsDone(unit);
+            const total = Progress.lessonTotal(unit);
+            const tested = !!Progress.unitResult(unit);
+            button.classList.toggle("unit-done", tested);
+            button.classList.toggle("unit-complete", total > 0 && done === total);
+            const count = button.querySelector(".unit-count");
+            if (count) count.textContent = total ? `${tested ? "✓ " : ""}${done}/${total}` : "";
+            button.querySelector(".unit-bar")?.style.setProperty("--p", total ? `${Math.round(done / total * 100)}%` : "0%");
         });
     }
 
     function refreshLessons() {
-        if (!flyout) return;
-        const items = flyout.querySelectorAll(".lesson[data-lesson]");
-        items.forEach(item => item.classList.toggle("lesson-done", Progress.isLessonDone(item.dataset.unit, item.dataset.lesson)));
-        const unit = items[0]?.dataset.unit;
-        if (!unit) return;
-        let entry = flyout.querySelector(".lesson-unit-test");
-        if (!entry) {
-            entry = document.createElement("div");
-            entry.className = "lesson lesson-unit-test";
-            entry.setAttribute("role", "option");
-            entry.setAttribute("aria-selected", "false");
-            entry.tabIndex = 0;
-            const open = () => window.UnitTest?.start(entry.dataset.unit);
-            entry.addEventListener("click", open);
-            entry.addEventListener("keydown", event => {
-                if (event.key === "Enter" || event.key === " ") { event.preventDefault(); open(); }
-            });
-            flyout.appendChild(entry);
-        }
-        entry.dataset.unit = unit;
-        const result = Progress.unitResult(unit);
-        const done = Progress.lessonsDone(unit);
-        const total = Progress.lessonTotal(unit);
-        const hasTest = !!(window.Vocab && Vocab.pairsForUnit(unit).length >= 2);
-        const status = !hasTest ? "Coming soon" : result ? `Best: ${result.best}/${result.total}` : Progress.allLessonsDone(unit) ? "Ready when you are!" : `${done}/${total} lessons done`;
-        entry.classList.toggle("lesson-done", !!result);
-        entry.classList.toggle("is-locked", !hasTest);
-        entry.innerHTML = `<span class="lut-icon">${result ? "✓" : "★"}</span><span class="lut-text">Unit test<small>${status}</small></span>`;
+        document.querySelectorAll(".lesson[data-lesson]").forEach(item => {
+            const done = Progress.isLessonDone(item.dataset.unit, item.dataset.lesson);
+            item.classList.toggle("lesson-done", done);
+            const state = item.querySelector(".lesson-state");
+            if (state) state.textContent = done ? "(completed)" : "";
+        });
+    }
+
+    function refreshUnitTests() {
+        document.querySelectorAll(".lesson-unit-test[data-unit]").forEach(entry => {
+            const unit = entry.dataset.unit;
+            const result = Progress.unitResult(unit);
+            const done = Progress.lessonsDone(unit);
+            const total = Progress.lessonTotal(unit);
+            const hasTest = !!(window.Vocab && Vocab.pairsForUnit(unit).length >= 2);
+            const status = !hasTest ? "Coming soon"
+                : result ? `Best: ${result.best}/${result.total}`
+                : Progress.allLessonsDone(unit) ? "Ready when you are!"
+                : `${done}/${total} lessons done`;
+            entry.classList.toggle("lesson-done", !!result);
+            entry.classList.toggle("is-locked", !hasTest);
+            entry.innerHTML = `<span class="lut-icon" aria-hidden="true">${result ? "✓" : "★"}</span><span class="lut-text">Unit test<small>${esc(status)}</small></span>`;
+        });
     }
 
     let lastLoadedPos = null;
     function currentPos() {
         if (lastLoadedPos && courseData[lastLoadedPos.unit]) return lastLoadedPos;
-        const unit = typeof currentUnit !== "undefined" && currentUnit ? currentUnit : window.currentUnit;
-        const lesson = typeof currentLessonName !== "undefined" && currentLessonName ? currentLessonName : window.currentLessonName;
+        const unit = window.currentUnit;
+        const lesson = window.currentLessonName;
         if (!unit || !lesson || !courseData[unit]) return null;
         return { unit, lesson, index: courseData[unit].lessons.indexOf(lesson) };
     }
@@ -229,42 +266,30 @@
         catch (_) { return ""; }
     }
     function renderBar() {
-        const body = document.querySelector(".lesson-body");
         const pos = currentPos();
-        if (!body || !pos) return;
-        let bar = body.querySelector(".lesson-complete-bar");
-        if (!bar) { bar = document.createElement("div"); bar.className = "lesson-complete-bar"; body.appendChild(bar); }
+        if (!pos) return;
+        let bar = lessonBody.querySelector(".lesson-complete-bar");
+        if (!bar) { bar = document.createElement("div"); bar.className = "lesson-complete-bar"; lessonBody.appendChild(bar); }
         const done = Progress.isLessonDone(pos.unit, pos.lesson);
         const next = nextLessonOf(pos.unit, pos.index);
         bar.dataset.state = done ? "done" : "todo";
         if (!done) {
-            bar.innerHTML = `<div class="lcb-text"><strong>Finished reading?</strong><span>Mark this lesson complete to track your progress through ${pos.unit}.</span></div><button type="button" class="lcb-btn lcb-complete">Mark lesson complete</button>`;
+            bar.innerHTML = `<div class="lcb-text"><strong>Finished reading?</strong><span>Mark this lesson complete to track your progress through ${esc(pos.unit)}.</span></div><button type="button" class="lcb-btn lcb-complete">Mark lesson complete</button>`;
             bar.querySelector(".lcb-complete").addEventListener("click", () => Progress.completeLesson(pos.unit, pos.lesson));
         } else {
             const at = data.lessons[lessonKey(pos.unit, pos.lesson)];
-            bar.innerHTML = `<div class="lcb-done"><span class="lcb-check" aria-hidden="true">✓</span><div class="lcb-text"><strong>Lesson complete</strong><span>Finished ${formatDate(at)} · ${Progress.lessonsDone(pos.unit)} of ${Progress.lessonTotal(pos.unit)} lessons in ${pos.unit}</span></div></div><div class="lcb-actions">${next ? '<button type="button" class="lcb-btn lcb-next">Next lesson</button>' : ""}<button type="button" class="lcb-btn ghost lcb-undo">Undo</button></div>`;
-            bar.querySelector(".lcb-next")?.addEventListener("click", () => {
-                if (typeof closeLessonSidebar === "function") closeLessonSidebar();
-                loadLesson(next.unit, next.index);
-                lessonContent.scrollTo({ top: 0, behavior: "smooth" });
-            });
+            bar.innerHTML = `<div class="lcb-done"><span class="lcb-check" aria-hidden="true">✓</span><div class="lcb-text"><strong>Lesson complete</strong><span>Finished ${esc(formatDate(at))} · ${Progress.lessonsDone(pos.unit)} of ${Progress.lessonTotal(pos.unit)} lessons in ${esc(pos.unit)}</span></div></div><div class="lcb-actions">${next ? '<button type="button" class="lcb-btn lcb-next">Next lesson</button>' : ""}<button type="button" class="lcb-btn ghost lcb-undo">Undo</button></div>`;
+            bar.querySelector(".lcb-next")?.addEventListener("click", () => loadLesson(next.unit, next.index));
             bar.querySelector(".lcb-undo").addEventListener("click", () => Progress.uncompleteLesson(pos.unit, pos.lesson));
         }
     }
-    function refreshAll() { refreshUnits(); refreshLessons(); renderBar(); }
+    function refreshAll() { refreshUnits(); refreshLessons(); refreshUnitTests(); renderBar(); }
     refreshUI = refreshAll;
 
     document.addEventListener("lesson:loaded", event => {
         if (event.detail?.unit && event.detail?.lesson) lastLoadedPos = { ...event.detail };
         refreshAll();
     });
-    if (flyout) {
-        let refreshing = false;
-        new MutationObserver(() => {
-            if (refreshing) return;
-            refreshing = true;
-            try { refreshLessons(); } finally { refreshing = false; }
-        }).observe(flyout, { childList: true });
-    }
+    document.addEventListener("course:nav-built", refreshAll);
     refreshAll();
 })();

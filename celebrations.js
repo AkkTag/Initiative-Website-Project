@@ -334,7 +334,7 @@
         if (typeof loadLesson !== "function") return;
         if (typeof closeLessonSidebar === "function") closeLessonSidebar();
         loadLesson(unit, index);
-        document.querySelector(".lesson-content")?.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+        // loadLesson() scrolls back to the top of the lesson itself.
     }
 
     // =========================

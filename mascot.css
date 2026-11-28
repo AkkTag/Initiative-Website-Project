@@ -7,7 +7,7 @@
 .starr{
     position:fixed;
     right:22px;
-    bottom:108px; /* sits just above the fixed .ai-card (95px tall) */
+    bottom:max(18px, env(safe-area-inset-bottom, 0px));
 
     width:118px;
 
@@ -676,7 +676,7 @@
 .starr-restore{
     position:fixed;
     right:22px;
-    bottom:108px;
+    bottom:max(18px, env(safe-area-inset-bottom, 0px));
 
     z-index:2100;
 
@@ -716,11 +716,11 @@
 
     .starr,
     .starr-body{
-        width:88px;
+        width:68px;
     }
 
     .starr-body{
-        height:88px;
+        height:68px;
     }
 
     .starr-bubble,
@@ -755,8 +755,8 @@
 
     .starr,
     .starr-restore{
-        right:14px;
-        bottom:104px;
+        right:10px;
+        bottom:max(10px, env(safe-area-inset-bottom, 0px));
     }
 }
 

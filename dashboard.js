@@ -1,131 +1,86 @@
-// ==========================================
-// DASHBOARD CONTROLLER & REAL-TIME PROGRESS
-// ==========================================
+// =========================================================
+// LEARNING PAGE — hero progress, "Up next" and course card
+// =========================================================
+// Navigation is plain HTML (links and data-coming-soon buttons);
+// this script fills in progress numbers from window.Progress.
 
-function updateDashboardProgress() {
-    // 1. Base progress for courses (inactive courses have 0% / empty progress)
-    const courseProgress = {
-        "apcsa-card": 0,
-        "adfunc-card": 0,
-        "chem-card": 0,
-        "econ-card": 0
-    };
+(function () {
+    "use strict";
 
-    // 2. Real AP CSA progress calculation for active student
-    let apcsaPercent = 0;
-    let doneLessons = 0;
-    let totalLessons = 57;
+    const LAST_LESSON_KEY = "constarration.lastLesson";   // written by course-content.js
+    const $ = id => document.getElementById(id);
+    const lessonHref = name => `course_content.html?lesson=${encodeURIComponent(name.split(" ")[0])}`;
 
-    if (window.Progress) {
-        if (typeof window.Progress.reload === "function") {
-            window.Progress.reload();
-        }
-        if (typeof window.Progress.overallPercent === "function") {
-            apcsaPercent = window.Progress.overallPercent();
-            doneLessons = window.Progress.totalCourseLessonsDone();
-            totalLessons = window.Progress.totalCourseLessons() || 57;
-        }
-    } else {
-        try {
-            const raw = localStorage.getItem("starr.progress.v1");
-            if (raw) {
-                const parsed = JSON.parse(raw);
-                doneLessons = Object.keys(parsed.lessons || {}).length;
-                apcsaPercent = Math.min(100, Math.round((doneLessons / 57) * 100));
-            }
-        } catch (e) {
-            apcsaPercent = 0;
-        }
-    }
+    const date = $("hero-date");
+    if (date) date.textContent = new Date().toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" });
 
-    courseProgress["apcsa-card"] = apcsaPercent;
+    if (!window.Progress || typeof courseData === "undefined") return;
 
-    // 3. Update DOM for all course cards
-    for (const id in courseProgress) {
-        const card = document.getElementById(id);
-        if (!card) continue;
+    const unitNames = Object.keys(courseData);
 
-        const percent = courseProgress[id];
-        const fill = card.querySelector(".progress-fill, .lime-progress-fill");
-        const text = card.querySelector(".progress-text, .lime-progress-text");
-
-        if (fill) {
-            fill.style.width = `${percent}%`;
-        }
-
-        if (text) {
-            if (id === "apcsa-card") {
-                text.style.display = "";
-                text.textContent = doneLessons > 0 
-                    ? `${percent}% Complete (${doneLessons}/${totalLessons} lessons)`
-                    : `0% Complete (0/${totalLessons} lessons)`;
-            } else {
-                // Inactive courses cannot be accessed: progress bar is empty and percent complete is hidden
-                text.textContent = "";
-                text.style.display = "none";
+    /** The lesson to resume: the last one opened if it isn't finished, else the first unfinished one. */
+    function resumeTarget() {
+        let code = null;
+        try { code = localStorage.getItem(LAST_LESSON_KEY); } catch (_) { /* storage unavailable */ }
+        if (code) {
+            for (const unit of unitNames) {
+                const lesson = courseData[unit].lessons.find(name => name.split(" ")[0] === code);
+                if (lesson && !Progress.isLessonDone(unit, lesson)) return { unit, lesson, label: "Continue where you left off" };
             }
         }
-    }
-}
-
-function initDashboard() {
-    // Render after Firebase has resolved sign-in and loaded this account's state.
-    const initialProgress = window.Progress?.whenReady?.() || Promise.resolve();
-    initialProgress.then(updateDashboardProgress);
-    document.addEventListener("progress:lesson", updateDashboardProgress);
-    document.addEventListener("progress:lesson-undone", updateDashboardProgress);
-    document.addEventListener("progress:reset", updateDashboardProgress);
-    document.addEventListener("progress:sync-error", updateDashboardProgress);
-
-    // 2. Hook up Course Card navigation
-    const apcsaCard = document.getElementById("apcsa-card");
-    if (apcsaCard) {
-        const btn = apcsaCard.querySelector(".course-btn");
-        const openApcsa = (e) => {
-            if (e && e.stopPropagation) e.stopPropagation();
-            window.location.href = "course_content.html";
-        };
-        if (btn) {
-            btn.onclick = openApcsa;
-            btn.addEventListener("click", openApcsa);
-        }
-        apcsaCard.style.cursor = "pointer";
-        apcsaCard.onclick = openApcsa;
-        apcsaCard.addEventListener("click", (e) => {
-            openApcsa(e);
-        });
+        const next = Progress.nextIncomplete();
+        if (!next) return null;
+        return { unit: next.unit, lesson: next.lesson, label: Progress.totalCourseLessonsDone() ? "Up next" : "Start here" };
     }
 
-    // Other course cards alert coming soon
-    ["adfunc-card", "chem-card", "econ-card"].forEach(id => {
-        const card = document.getElementById(id);
-        if (!card) return;
-        const btn = card.querySelector(".course-btn");
-        const showComingSoon = (e) => {
-            if (e && e.stopPropagation) e.stopPropagation();
-            alert("This course is currently being prepared and will be available soon!");
-        };
-        if (btn) {
-            btn.onclick = showComingSoon;
-            btn.addEventListener("click", showComingSoon);
+    function render() {
+        const percent = Progress.overallPercent();
+        const done = Progress.totalCourseLessonsDone();
+        const total = Progress.totalCourseLessons();
+        const tests = unitNames.filter(unit => Progress.unitResult(unit)).length;
+        const streak = Progress.streak();
+
+        // Hero ring + stats
+        $("hero-percent").textContent = `${percent}%`;
+        $("hero-ring").setAttribute("aria-label", `${percent}% of AP Computer Science A complete`);
+        document.querySelector(".ring-fill")?.style.setProperty("stroke-dasharray", `${percent} 100`);
+        $("hero-lessons").textContent = `${done}/${total}`;
+        $("hero-streak").textContent = `${streak} day${streak === 1 ? "" : "s"}`;
+        $("hero-tests").textContent = `${tests}/${unitNames.length}`;
+
+        // Featured course card
+        const card = $("apcsa-card");
+        const meter = card.querySelector(".meter");
+        meter.querySelector("span").style.setProperty("--p", `${percent}%`);
+        meter.setAttribute("aria-valuenow", String(percent));
+        meter.setAttribute("aria-valuetext", `${percent}% complete, ${done} of ${total} lessons`);
+        $("apcsa-percent").textContent = `${percent}%`;
+        card.querySelector(".progress-text").textContent = `${percent}% Complete (${done}/${total} lessons)`;
+
+        // Resume link + "Up next" strip
+        const target = resumeTarget();
+        const upNext = $("up-next");
+        const resume = $("resume-link");
+        if (target) {
+            const href = lessonHref(target.lesson);
+            resume.href = href;
+            card.querySelector(".course-btn").href = href;
+            upNext.href = href;
+            $("up-next-label").textContent = target.label;
+            $("up-next-lesson").textContent = target.lesson;
+            $("up-next-unit").textContent = `${target.unit} · ${courseData[target.unit].title}`;
+            upNext.hidden = false;
+        } else {
+            resume.href = "course_content.html";
+            upNext.hidden = true;
         }
-        card.addEventListener("click", (e) => {
-            if (!e.target.closest("button")) showComingSoon(e);
-        });
+        resume.firstChild.textContent = done ? "Continue learning " : "Start learning ";
+    }
+
+    Progress.whenReady().then(render);
+    ["progress:lesson", "progress:lesson-undone", "progress:reset", "progress:loaded"].forEach(name => {
+        document.addEventListener(name, render);
     });
-}
-
-if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initDashboard);
-} else {
-    initDashboard();
-}
-
-// Update progress whenever tab becomes active or storage changes
-window.addEventListener("storage", updateDashboardProgress);
-document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "visible") {
-        updateDashboardProgress();
-    }
-});
-window.addEventListener("pageshow", updateDashboardProgress);
+    // Returning to this tab (or via the back button) may follow progress made elsewhere.
+    window.addEventListener("pageshow", event => { if (event.persisted) render(); });
+})();

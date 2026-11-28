@@ -42,26 +42,32 @@ Then open `http://localhost:8765/course_content.html` (or `dashboard.html`).\n\n
 
 | File | What it is |
 |---|---|
-| `dashboard.html`, `dashboard.css`, `dashboard.js` | The home page with course cards. |
-| `course_content.html`, `course-content.css`, `course-content.js` | The lesson reader: unit list, lesson flyout, tabs, lesson body. |
+| `site.css`, `site.js` | The shared shell on every page: theme colours, header, footer, buttons, dialogs, toasts. |
+| `auth.js`, `firebase-init.js` | Firebase sign-in. Pages with `data-requires-auth` on `<body>` send signed-out visitors to `login.html`; elements marked `data-auth-name`, `data-auth-avatar`, etc. are filled with the user's details. |
+| `dashboard.html`, `dashboard.css`, `dashboard.js` | **Learning**: the home page with course cards. |
+| `analytics.html`, `analytics.css`, `analytics.js` | **Analytics**: progress stats, per-unit progress, 14-day activity chart, recent lessons. |
+| `profile.html`, `profile.css`, `profile.js` | **Profile**: account details, course summary, Starr settings, reset progress, sign out. |
+| `login.html`, `signup.html`, `auth.css` | Google sign-in pages. |
+| `course_content.html`, `course-content.css`, `course-content.js` | The lesson reader: unit/lesson sidebar (a drawer on phones), tabs, lesson body, vocab sidebar, previous/next. Lessons have their own URLs, e.g. `course_content.html?lesson=1.3`. |
 | `course-data.js` | The list of units and lesson names. |
 | `lessons/unit0.js` … `unit4.js` | The lesson content itself, as HTML strings. |
-| `shared.css` | Styles shared by both pages (profile card, Starr AI card, logo). |
 | **`mascot.js`, `mascot.css`** | Starr: the animated mascot, speech bubble, menu, tour, quiz. |
-| **`progress.js`, `progress.css`** | Lesson completion, the "Mark lesson complete" bar, sidebar progress marks, the "Unit test" flyout entry. |
+| **`progress.js`, `progress.css`** | Lesson completion (saved to Firestore), the "Mark lesson complete" bar, sidebar progress marks, the "Unit test" entries. |
 | **`celebrations.js`, `celebrations.css`** | The lesson-complete and unit-complete animations, plus the confetti engine. |
 | **`unit-test.js`, `unit-test.css`** | The unit test modal (10 vocabulary questions). |
 | **`vocab.js`** | Pulls vocabulary terms out of lesson content. Used by the quiz and the unit test. |
 
-The bold files are the animation and gamification layer. They are loaded at the bottom of `course_content.html` in this order, and the order matters (each one may use the ones before it):
+All scripts are loaded in `<head>` with `defer`, so they run in the order listed once the page has been parsed.
+
+The bold files are the animation and gamification layer. They are loaded in the `<head>` of `course_content.html` in this order, and the order matters (each one may use the ones before it):
 
 ```html
-<script src="course-content.js"></script>
-<script src="vocab.js"></script>
-<script src="mascot.js"></script>
-<script src="progress.js"></script>
-<script src="celebrations.js"></script>
-<script src="unit-test.js"></script>
+<script defer src="course-content.js"></script>
+<script defer src="vocab.js"></script>
+<script defer src="mascot.js"></script>
+<script defer src="progress.js"></script>
+<script defer src="celebrations.js"></script>
+<script defer src="unit-test.js"></script>
 ```
 
 ---

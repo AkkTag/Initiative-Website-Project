@@ -48,6 +48,7 @@
 
     const lessonContent = document.querySelector(".lesson-content");
     const page = lessonContent ? "course" : "dashboard";
+    const isMobile = () => window.matchMedia("(max-width: 1023px)").matches;
 
     const hasCourseGlobals =
         typeof courseData !== "undefined" &&
@@ -463,7 +464,7 @@
         if (!target) return;
         if (typeof closeLessonSidebar === "function") closeLessonSidebar();
         loadLesson(target.unitName, target.index);
-        if (lessonContent) lessonContent.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+        // loadLesson() scrolls back to the top of the lesson itself.
     }
 
     function jumpToSection(id) {
@@ -488,7 +489,7 @@
         const next = nextLesson();
         const actions = [];
         if (next) actions.push({ label: "Next lesson", onClick: () => goTo(next) });
-        actions.push({ label: "Back to top", primary: false, onClick: () => lessonContent.scrollTo({ top: 0, behavior: "smooth" }) });
+        actions.push({ label: "Back to top", primary: false, onClick: () => window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" }) });
 
         say(`
             <p>You're in <strong>${esc(pos.unitName)}: ${esc(pos.unit.title)}</strong>,
@@ -643,7 +644,9 @@
         if (page === "course") {
             return [
                 { text: "Hi, I'm Starr! I'll help you find your way around and check what you've learned.", pose: "wave" },
-                { text: "Hover or click a unit here to see its lessons, then click a lesson to open it.", pose: "point-left", target: ".unit-list" },
+                isMobile()
+                    ? { text: "Tap Contents to see every unit and its lessons, then pick a lesson to open it.", pose: "point-up", target: ".contents-toggle" }
+                    : { text: "Click a unit here to see its lessons, then click a lesson to open it.", pose: "point-left", target: ".unit-list" },
                 { text: "These tabs jump between the Content, Questions, Starrfalls and Ask Online sections of a lesson.", pose: "point-up", target: ".lesson-tabs" },
                 { text: "Click me any time for a quick quiz, a heads-up on common mistakes, or to find out where you are.", pose: "happy" }
             ];
