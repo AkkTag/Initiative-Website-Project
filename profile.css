@@ -84,6 +84,71 @@
     overflow-wrap: anywhere;
 }
 
+.detail-list > .account-edit-row { align-items: start; }
+
+.profile-preference-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.profile-preference-form input {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: white;
+    color: var(--ink);
+}
+
+.profile-preference-form .btn,
+.profile-photo-controls .btn {
+    min-height: 40px;
+    padding: 8px 12px;
+    font-size: .84rem;
+    white-space: nowrap;
+}
+
+.profile-control-help {
+    display: block;
+    margin-top: 6px;
+    color: var(--muted-2);
+    font-size: .78rem;
+    line-height: 1.4;
+}
+
+.profile-photo-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.profile-photo-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.profile-photo-input:focus-visible + label {
+    outline: 3px solid var(--lime);
+    outline-offset: 2px;
+}
+
+.profile-photo-controls label { cursor: pointer; }
+
+#profile-settings-status:empty { display: none; }
+
+#profile-settings-status.is-error { color: var(--danger); }
+
 /* ---------- Course ---------- */
 
 .text-link {

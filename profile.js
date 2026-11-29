@@ -37,6 +37,133 @@
         ["progress:loaded", "progress:reset"].forEach(name => document.addEventListener(name, renderCourse));
     }
 
+    // ---------- account preferences ----------
+
+    const preferredNameForm = document.getElementById("preferred-name-form");
+    const preferredNameInput = document.getElementById("preferred-name");
+    const photoInput = document.getElementById("profile-photo");
+    const resetPhotoButton = document.getElementById("reset-profile-photo");
+    const settingsStatus = document.getElementById("profile-settings-status");
+
+    function setSettingsStatus(message, isError = false) {
+        settingsStatus.textContent = message;
+        settingsStatus.classList.toggle("is-error", isError);
+    }
+
+    window.Auth.onUser(user => {
+        preferredNameInput.value = user?.preferredName || "";
+        resetPhotoButton.hidden = !user?.hasCustomPhoto;
+    });
+
+    preferredNameForm.addEventListener("submit", async event => {
+        event.preventDefault();
+        const saveButton = preferredNameForm.querySelector('button[type="submit"]');
+        saveButton.disabled = true;
+        setSettingsStatus("Saving preferred name...");
+        try {
+            await window.Auth.updateProfilePreferences({ preferredName: preferredNameInput.value });
+            setSettingsStatus("Preferred name saved.");
+        } catch (error) {
+            console.error("Could not save preferred name:", error);
+            setSettingsStatus(error.message || "Could not save your preferred name. Please try again.", true);
+        } finally {
+            saveButton.disabled = false;
+        }
+    });
+
+    function resizeProfilePhoto(file) {
+        return new Promise((resolve, reject) => {
+            if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+                reject(new Error("Choose a JPG, PNG, or WebP image."));
+                return;
+            }
+            if (file.size > 10 * 1024 * 1024) {
+                reject(new Error("Choose an image smaller than 10 MB."));
+                return;
+            }
+
+            const objectUrl = URL.createObjectURL(file);
+            const image = new Image();
+            image.onload = () => {
+                try {
+                    if (image.width > 6000 || image.height > 6000) {
+                        throw new Error("Choose an image with dimensions no larger than 6000 by 6000 pixels.");
+                    }
+                    const side = Math.min(image.width, image.height);
+                    const canvas = document.createElement("canvas");
+                    canvas.width = 256;
+                    canvas.height = 256;
+                    const context = canvas.getContext("2d");
+                    if (!context) throw new Error("Your browser could not process that image.");
+                    context.fillStyle = "#FFFFFF";
+                    context.fillRect(0, 0, canvas.width, canvas.height);
+                    context.drawImage(
+                        image,
+                        (image.width - side) / 2,
+                        (image.height - side) / 2,
+                        side,
+                        side,
+                        0,
+                        0,
+                        canvas.width,
+                        canvas.height
+                    );
+                    const photoDataUrl = canvas.toDataURL("image/jpeg", 0.82);
+                    if (photoDataUrl.length > 700000) {
+                        throw new Error("That image could not be compressed enough. Choose another image.");
+                    }
+                    resolve(photoDataUrl);
+                } catch (error) {
+                    reject(error);
+                } finally {
+                    URL.revokeObjectURL(objectUrl);
+                }
+            };
+            image.onerror = () => {
+                URL.revokeObjectURL(objectUrl);
+                reject(new Error("That image could not be opened. Choose a different file."));
+            };
+            image.src = objectUrl;
+        });
+    }
+
+    photoInput.addEventListener("change", async () => {
+        const file = photoInput.files?.[0];
+        if (!file) return;
+
+        photoInput.disabled = true;
+        resetPhotoButton.disabled = true;
+        setSettingsStatus("Preparing profile picture...");
+        try {
+            const photoDataUrl = await resizeProfilePhoto(file);
+            await window.Auth.updateProfilePreferences({ photoDataUrl });
+            setSettingsStatus("Profile picture updated.");
+        } catch (error) {
+            console.error("Could not update profile picture:", error);
+            setSettingsStatus(error.message || "Could not update your profile picture. Please try again.", true);
+        } finally {
+            photoInput.value = "";
+            photoInput.disabled = false;
+            resetPhotoButton.disabled = false;
+        }
+    });
+
+    resetPhotoButton.addEventListener("click", async () => {
+        resetPhotoButton.disabled = true;
+        photoInput.disabled = true;
+        setSettingsStatus("Restoring Google profile picture...");
+        try {
+            await window.Auth.updateProfilePreferences({ photoDataUrl: "" });
+            setSettingsStatus("Google profile picture restored.");
+        } catch (error) {
+            console.error("Could not restore Google profile picture:", error);
+            setSettingsStatus(error.message || "Could not restore your Google profile picture. Please try again.", true);
+        } finally {
+            resetPhotoButton.disabled = false;
+            photoInput.disabled = false;
+        }
+    });
+
     // ---------- Starr settings ----------
 
     function readStarr() {

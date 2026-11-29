@@ -69,13 +69,34 @@
         <section class="panel" aria-labelledby="account-title">
             <div class="panel-head"><h2 id="account-title">Account</h2></div>
             <dl class="detail-list">
-                <div><dt>Name</dt><dd data-auth-name>—</dd></div>
+                <div><dt>Name</dt><dd data-auth-original-name>—</dd></div>
+                <div class="account-edit-row">
+                    <dt><label for="preferred-name">Preferred name</label></dt>
+                    <dd>
+                        <form id="preferred-name-form" class="profile-preference-form">
+                            <input id="preferred-name" name="preferredName" type="text" maxlength="40" autocomplete="nickname" aria-describedby="preferred-name-help">
+                            <button type="submit" class="btn btn-primary">Save</button>
+                        </form>
+                        <small id="preferred-name-help" class="profile-control-help">This is the name we will use to address you across the site.</small>
+                    </dd>
+                </div>
+                <div class="account-edit-row">
+                    <dt><span>Profile picture</span></dt>
+                    <dd>
+                        <div class="profile-photo-controls">
+                            <input id="profile-photo" class="profile-photo-input" type="file" accept="image/jpeg,image/png,image/webp">
+                            <label for="profile-photo" class="btn btn-ghost">Upload photo</label>
+                            <button type="button" class="btn btn-ghost" id="reset-profile-photo" hidden>Use Google photo</button>
+                        </div>
+                        <small id="profile-photo-help" class="profile-control-help">Your Google photo is used unless you upload a custom one.</small>
+                    </dd>
+                </div>
                 <div><dt>Email</dt><dd data-auth-email>—</dd></div>
                 <div><dt>Signed in with</dt><dd data-auth-provider>—</dd></div>
                 <div><dt>Member since</dt><dd data-auth-since>—</dd></div>
                 <div><dt>Last sign-in</dt><dd data-auth-last>—</dd></div>
             </dl>
-            <p class="panel-note">Your name and photo come from your Google account. Change them there and they'll update here the next time you sign in.</p>
+            <p id="profile-settings-status" class="panel-note" role="status" aria-live="polite"></p>
         </section>
 
         <!-- Course -->

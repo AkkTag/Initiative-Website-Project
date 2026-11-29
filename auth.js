@@ -8,8 +8,9 @@
 //   data-auth-page       signed-in visitors are sent to dashboard.html
 //
 // Elements filled in with the signed-in user's details:
-//   [data-auth-name]        display name
-//   [data-auth-first-name]  first name only
+//   [data-auth-name]        preferred name (or account name when unset)
+//   [data-auth-original-name] account display name
+//   [data-auth-first-name]  first name or preferred name
 //   [data-auth-email]       email address
 //   [data-auth-avatar]      photo (or initials when there is no photo)
 //   [data-auth-welcome]     "Welcome back, <first name>!"
@@ -21,6 +22,7 @@
 // Public API (window.Auth):
 //   Auth.getCurrentUser()  -> profile object or null
 //   Auth.onUser(callback)  -> runs now (if known) and on every change
+//   Auth.updateProfilePreferences(updates) -> persists preferred name/photo
 //   Auth.signInWithGoogle(), Auth.logout()
 
 (function () {
@@ -38,6 +40,9 @@
 
     let profile = null;
     let known = false;
+    let profilePreferences = {};
+    let preferencesReady = Promise.resolve();
+    let userGeneration = 0;
     const listeners = new Set();
 
     function formatDate(value) {
@@ -47,18 +52,28 @@
         return date.toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
     }
 
-    function toProfile(user) {
+    function toProfile(user, preferences = {}) {
         if (!user) return null;
-        const name = (user.displayName || (user.email || "").split("@")[0] || "Student").trim();
+        const originalName = (user.displayName || (user.email || "").split("@")[0] || "Student").trim();
+        const preferredName = typeof preferences.preferredName === "string" ? preferences.preferredName.trim() : "";
+        const name = preferredName || originalName;
         const parts = name.split(/\s+/).filter(Boolean);
         const initials = ((parts[0]?.[0] || "") + (parts.length > 1 ? parts[parts.length - 1][0] : "")).toUpperCase() || "S";
+        const photoDataUrl = typeof preferences.photoDataUrl === "string"
+            && preferences.photoDataUrl.length <= 700000
+            && /^data:image\/jpeg;base64,/i.test(preferences.photoDataUrl)
+            ? preferences.photoDataUrl
+            : "";
         return {
             uid: user.uid,
             username: name,
-            firstName: parts[0] || name,
+            firstName: preferredName || parts[0] || name,
+            originalName,
+            preferredName,
             initials,
             email: user.email || "",
-            photoURL: user.photoURL || "",
+            photoURL: photoDataUrl || user.photoURL || "",
+            hasCustomPhoto: !!photoDataUrl,
             role: "Student Account",
             provider: user.providerData?.[0]?.providerId === "google.com" ? "Google" : "Email",
             createdAt: user.metadata?.creationTime || "",
@@ -92,8 +107,15 @@
         setText("[data-auth-since]", user ? formatDate(user.createdAt) : "");
         setText("[data-auth-last]", user ? formatDate(user.lastSignIn) : "");
         setText("[data-auth-provider]", user ? user.provider : "");
+        setText("[data-auth-original-name]", user ? user.originalName : "");
         document.querySelectorAll("[data-auth-avatar]").forEach(el => paintAvatar(el, user));
         if (user) setText("[data-auth-welcome]", `Welcome back, ${user.firstName}!`);
+    }
+
+    function notifyProfile() {
+        paint(profile);
+        listeners.forEach(callback => callback(profile));
+        document.dispatchEvent(new CustomEvent("auth:user", { detail: profile }));
     }
 
     function showError(message) {
@@ -128,6 +150,42 @@
             listeners.add(callback);
             if (known) callback(profile);
             return () => listeners.delete(callback);
+        },
+
+        async updateProfilePreferences(updates) {
+            const user = auth.currentUser;
+            if (!user) throw new Error("You must be signed in to update your profile.");
+
+            const data = {};
+            if (Object.prototype.hasOwnProperty.call(updates, "preferredName")) {
+                if (typeof updates.preferredName !== "string" || updates.preferredName.trim().length > 40) {
+                    throw new Error("Preferred name must be 40 characters or fewer.");
+                }
+                data.preferredName = updates.preferredName.trim();
+            }
+            if (Object.prototype.hasOwnProperty.call(updates, "photoDataUrl")) {
+                if (typeof updates.photoDataUrl !== "string"
+                    || (updates.photoDataUrl !== "" && (
+                        updates.photoDataUrl.length > 700000
+                        || !/^data:image\/jpeg;base64,/i.test(updates.photoDataUrl)
+                    ))) {
+                    throw new Error("That profile picture couldn't be saved. Please choose another image.");
+                }
+                data.photoDataUrl = updates.photoDataUrl;
+            }
+            if (!Object.keys(data).length) return;
+
+            await preferencesReady;
+            const db = window.firestoreDb;
+            if (!db) throw new Error("Profile settings are unavailable right now.");
+            await db.collection("users").doc(user.uid).collection("appData").doc("profile")
+                .set(data, { merge: true });
+
+            if (auth.currentUser?.uid === user.uid) {
+                profilePreferences = { ...profilePreferences, ...data };
+                profile = toProfile(user, profilePreferences);
+                notifyProfile();
+            }
         },
 
         async signInWithGoogle() {
@@ -200,6 +258,9 @@
     // ---------- react to sign-in state ----------
 
     auth.onAuthStateChanged(user => {
+        const generation = ++userGeneration;
+        profilePreferences = {};
+        preferencesReady = Promise.resolve();
         profile = toProfile(user);
         known = true;
         document.documentElement.dataset.auth = user ? "in" : "out";
@@ -213,8 +274,21 @@
             return;
         }
 
-        paint(profile);
-        listeners.forEach(callback => callback(profile));
-        document.dispatchEvent(new CustomEvent("auth:user", { detail: profile }));
+        notifyProfile();
+
+        if (user && window.firestoreDb) {
+            preferencesReady = window.firestoreDb.collection("users").doc(user.uid)
+                .collection("appData").doc("profile").get()
+                .then(snapshot => {
+                    if (generation !== userGeneration) return;
+                    profilePreferences = snapshot.exists ? snapshot.data() : {};
+                    profile = toProfile(user, profilePreferences);
+                    notifyProfile();
+                })
+                .catch(error => {
+                    console.error("Could not load profile preferences from Firestore:", error);
+                    window.Site?.toast("Could not load your profile preferences.");
+                });
+        }
     });
 })();
