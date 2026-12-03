@@ -2,12 +2,147 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="refresh" content="0;url=dashboard.html">
-  <title>Constarration</title>
-  <script>window.location.replace("dashboard.html");</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111827">
+  <title>Constarration: A Five-Starr way to learn</title>
+  <meta name="description" content="Explore Constarration: self-paced lessons, practice and progress tracking for curious learners. Preview AP Computer Science A and courses in development.">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="home.css">
+  <script defer src="site.js"></script>
 </head>
-<body>
-  <p>Opening Constarration… <a href="dashboard.html">Continue to the dashboard</a></p>
+<body class="home-page">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="index.html"><img src="assets/star-logo-128.png" alt="" width="34" height="32"><span>Constarration</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#about"><i class="fas fa-circle-info" aria-hidden="true"></i><span>About</span></a><a href="#courses"><i class="fas fa-book-open" aria-hidden="true"></i><span>Courses</span></a><a href="#how-it-works"><i class="fas fa-route" aria-hidden="true"></i><span>How it works</span></a>
+    </nav>
+    <div class="home-header-actions"><a class="home-login" href="login.html">Log in</a><a class="home-signup" href="signup.html">Get started <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
+  </div>
+</header>
+<main id="main">
+  <section class="home-hero" aria-labelledby="welcome-title">
+    <div class="home-hero-inner">
+      <div class="home-hero-copy">
+        <p class="home-eyebrow"><span></span> A Five-Starr way to learn</p>
+        <h1 id="welcome-title">Welcome to <em>Constarration.</em></h1>
+        <p class="home-lede">Big ideas become easier, one lesson at a time. Explore a learning space built to help you understand more, practise with purpose, and see how far you’ve come.</p>
+        <div class="home-hero-actions"><a class="home-cta" href="#courses">Explore the courses <i class="fas fa-arrow-down" aria-hidden="true"></i></a><a class="home-text-link" href="signup.html">Create your free account <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
+        <div class="home-trust"><span class="trust-stars" aria-hidden="true">✦ ✦ ✦</span><span>Learn at your pace. Build real confidence.</span></div>
+      </div>
+      <div class="hero-art" aria-label="Constarration learning preview">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="hero-star-card"><img src="assets/star-logo-128.png" alt="Constarration star mascot" width="128" height="119"><span class="hero-star-spark spark-one">✦</span><span class="hero-star-spark spark-two">✧</span></div>
+        <div class="float-note note-code"><i class="fas fa-code" aria-hidden="true"></i><span><b>Learn by doing</b><small>Lessons + practice</small></span></div>
+        <div class="float-note note-progress"><span class="progress-bubble"><i class="fas fa-chart-line" aria-hidden="true"></i></span><span><b>Your progress</b><small>Every step counts</small></span><i class="fas fa-arrow-trend-up note-trend" aria-hidden="true"></i></div>
+        <div class="art-caption">Curiosity is a great place to start.</div>
+      </div>
+    </div>
+    <div class="hero-wave" aria-hidden="true"></div>
+  </section>
+
+  <section class="home-intro home-wrap" id="about" aria-labelledby="about-title">
+    
+    <div class="intro-content"><div class="numbered-heading"><span class="section-number">01</span><div><p class="home-kicker">Our mission</p><h2 id="about-title">Learning should feel like a journey you can actually enjoy.</h2></div></div><p>Constarration is a student-focused learning platform for making challenging subjects feel more approachable. Our mission is to turn big curriculum goals into clear lessons, useful practice, and steady progress—so learners can build understanding and confidence on their own terms.</p><p>Start with a preview, see what’s ahead, and follow your curiosity from one concept to the next. Starr is here to cheer you on along the way.</p></div>
+    <div class="intro-stats"><div><strong>01</strong><span>Course available</span></div><div><strong>03</strong><span>Courses in development</span></div><div><strong>∞</strong><span>Ways to keep learning</span></div></div>
+  </section>
+
+  <section class="courses-section" id="courses" aria-labelledby="courses-title">
+    <div class="home-wrap">
+      <div class="section-heading"><div class="numbered-heading"><span class="section-number">02</span><div><p class="home-kicker">Find your next step</p><h2 id="courses-title">Explore the courses</h2></div></div><p>Preview the topics, level, and skills before you begin.</p></div>
+      <article class="featured-course">
+        <div class="featured-course-top"><span class="course-icon-large"><i class="fas fa-laptop-code" aria-hidden="true"></i></span><span class="status-pill status-live"><i class="fas fa-circle" aria-hidden="true"></i> Available now</span></div>
+        <div class="featured-course-body"><div class="featured-course-copy"><p class="home-kicker">Computer science · Java</p><h3>AP Computer Science A</h3><p>Build a strong foundation in Java programming, from your first variables to working with data collections. Learn through bite-sized lessons, practice activities, unit tests, and progress tracking.</p><div class="course-meta"><span><i class="fas fa-user-graduate" aria-hidden="true"></i> Constarration recommends starting in <b>Grade 8+</b></span><span><i class="fas fa-book-open" aria-hidden="true"></i> 5 units · 57 lessons</span></div><p class="age-note">Our suggested starting point reflects the background we believe students can build to succeed in this course. It differs from the College Board’s typical grade 11–12 audience guidance.</p></div><a class="course-cta" href="signup.html">Start learning <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
+        <div class="unit-preview-heading"><div><span class="unit-preview-label">Course roadmap</span><h4>What you’ll learn, unit by unit</h4></div><span class="roadmap-note">Preview the journey</span></div>
+        <div class="roadmap-layout"><ol class="unit-roadmap">
+          <li><span class="unit-number">00</span><div><h5>Getting Started with AP CSA</h5><p>Meet the course and exam, explore Java development environments, and get familiar with the Java Quick Reference.</p><span class="unit-topics">Course orientation · Exam format · Tools</span></div></li>
+          <li><span class="unit-number">01</span><div><h5>Using Objects and Methods</h5><p>Learn how programs use data, expressions, methods, libraries, and objects to solve problems and manipulate strings.</p><span class="unit-topics">Variables · Methods · Objects · Strings</span></div></li>
+          <li><span class="unit-number">02</span><div><h5>Selection and Iteration</h5><p>Make programs choose what to do and repeat tasks with Boolean logic, conditionals, and loops.</p><span class="unit-topics">Boolean logic · if statements · Loops · Algorithms</span></div></li>
+          <li><span class="unit-number">03</span><div><h5>Class Creation</h5><p>Design your own classes, write constructors and methods, and understand scope, references, and class-level members.</p><span class="unit-topics">Program design · Classes · Constructors · Scope</span></div></li>
+          <li><span class="unit-number">04</span><div><h5>Data Collections</h5><p>Store, traverse, and process data with arrays, ArrayLists, and two-dimensional arrays; explore searching, sorting, and recursion.</p><span class="unit-topics">Arrays · ArrayLists · Searching · Sorting · Recursion</span></div></li>
+        </ol><aside class="roadmap-mascot" aria-label="Meet Starr, your study companion"><div class="mascot-orbit"></div><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+            <defs>
+                <linearGradient id="roadmap-starr-grad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#6A4CF5"/>
+                    <stop offset="1" stop-color="#2AD4E6"/>
+                </linearGradient>
+            </defs>
+
+            <!-- sparkles (only visible in the happy pose) -->
+            <g class="mascot-face-sparkles" fill="#FDE68A">
+                <path class="mascot-face-sparkle" d="M14 18 l2.2 5.8 L22 26 l-5.8 2.2 L14 34 l-2.2-5.8 L6 26 l5.8-2.2Z"/>
+                <path class="mascot-face-sparkle" d="M88 12 l1.8 4.6 L94.4 18.4 l-4.6 1.8 L88 24.8 l-1.8-4.6 L81.6 18.4 l4.6-1.8Z"/>
+                <path class="mascot-face-sparkle" d="M92 58 l1.6 4 L97.6 63.6 l-4 1.6 L92 69.2 l-1.6-4 L86.4 63.6 l4-1.6Z"/>
+            </g>
+
+            <!-- body -->
+            <polygon
+                points="50,5 61.76,36.82 95.65,38.17 69.02,59.18 78.21,91.83 50,73 21.79,91.83 30.98,59.18 4.35,38.17 38.24,36.82"
+                fill="url(#roadmap-starr-grad)" stroke="url(#roadmap-starr-grad)" stroke-width="6" stroke-linejoin="round"/>
+
+            <!-- inner white outline, like the logo -->
+            <polygon
+                points="50,5 61.76,36.82 95.65,38.17 69.02,59.18 78.21,91.83 50,73 21.79,91.83 30.98,59.18 4.35,38.17 38.24,36.82"
+                fill="none" stroke="white" stroke-width="2.6" stroke-linejoin="round" opacity=".95"
+                transform="translate(50 56) scale(.78) translate(-50 -56)"/>
+
+            <!-- cheeks -->
+            <circle cx="36" cy="59" r="3.4" fill="#F9A8D4" opacity=".75"/>
+            <circle cx="64" cy="59" r="3.4" fill="#F9A8D4" opacity=".75"/>
+
+            <!-- eyes -->
+            <g class="mascot-face-eye">
+                <ellipse cx="42" cy="50" rx="5" ry="6.2" fill="white"/>
+                <g class="mascot-face-pupil">
+                    <circle cx="42.8" cy="51" r="2.7" fill="#1F2937"/>
+                    <circle cx="44" cy="49.8" r=".9" fill="white"/>
+                </g>
+            </g>
+            <g class="mascot-face-eye">
+                <ellipse cx="58" cy="50" rx="5" ry="6.2" fill="white"/>
+                <g class="mascot-face-pupil">
+                    <circle cx="58.8" cy="51" r="2.7" fill="#1F2937"/>
+                    <circle cx="60" cy="49.8" r=".9" fill="white"/>
+                </g>
+            </g>
+
+            <!-- mouths (one shown per pose) -->
+            <path class="mascot-face-mouth" d="M43 61 Q50 68 57 61" fill="none" stroke="#1F2937" stroke-width="2.3" stroke-linecap="round"/>
+            <g class="mascot-face-grin">
+                <path d="M41 60 Q50 72 59 60 Z" fill="#1F2937"/>
+                <ellipse cx="50" cy="66.5" rx="3.6" ry="2.2" fill="#FB7185"/>
+            </g>
+            <path class="mascot-face-flat" d="M44.5 63.5 L55.5 62.5" fill="none" stroke="#1F2937" stroke-width="2.3" stroke-linecap="round"/>
+            <ellipse class="mascot-face-o" cx="50" cy="63.5" rx="3.2" ry="3.8" fill="#1F2937"/>
+
+            <!-- zzz (sleep pose) -->
+            <text class="mascot-face-zzz" x="70" y="30" font-size="13">z</text>
+            <text class="mascot-face-zzz" x="80" y="19" font-size="10">z</text>
+        </svg><span class="mascot-sparkle">✦</span><div class="mascot-caption"><strong>Meet Starr</strong><span>Your study companion</span></div></aside></div>
+      </article>
+
+      <div class="coming-heading"><div><p class="home-kicker">More on the horizon</p><h3>In development</h3></div><p>We’re shaping these courses now. Check back as new learning paths take form.</p></div>
+      <div class="coming-grid">
+        <article class="coming-card functions-card"><div class="coming-card-top"><span class="coming-icon"><i class="fas fa-square-root-variable" aria-hidden="true"></i></span><span class="status-pill status-soon">Coming soon</span></div><p class="home-kicker">Mathematics</p><h4>Advanced Functions</h4><p>Explore polynomial, rational, trigonometric, and exponential functions, and learn to reason about their properties and applications.</p><div class="coming-meta"><span><i class="fas fa-user-graduate" aria-hidden="true"></i> Recommended: <b>Grades 11–12</b></span><span><i class="fas fa-layer-group" aria-hidden="true"></i> Course outline</span></div><details class="outline-details"><summary>Preview the unit outline <i class="fas fa-chevron-down" aria-hidden="true"></i></summary><ol><li>Characteristics of Functions</li><li>Polynomial Functions</li><li>Rational Functions</li><li>Trigonometric Functions</li><li>Exponential and Logarithmic Functions</li><li>Combinations of Functions and Applications</li></ol><p class="outline-note">Planned topic preview; final unit sequence may change.</p></details></article>
+        <article class="coming-card chemistry-card"><div class="coming-card-top"><span class="coming-icon"><i class="fas fa-flask" aria-hidden="true"></i></span><span class="status-pill status-soon">Coming soon</span></div><p class="home-kicker">Science</p><h4>Chemistry</h4><p>Connect atomic structure and chemical reactions to quantities, solutions, equilibrium, and acids and bases.</p><div class="coming-meta"><span><i class="fas fa-user-graduate" aria-hidden="true"></i> Recommended: <b>Grades 11–12</b></span><span><i class="fas fa-layer-group" aria-hidden="true"></i> Course outline</span></div><details class="outline-details"><summary>Preview the unit outline <i class="fas fa-chevron-down" aria-hidden="true"></i></summary><ol><li>Atomic Structure and the Periodic Table</li><li>Chemical Bonding and Compounds</li><li>Chemical Reactions and Stoichiometry</li><li>Solutions and Solubility</li><li>Gases and Properties of Matter</li><li>Chemical Equilibrium</li><li>Acids, Bases, and Applications</li></ol><p class="outline-note">Planned topic preview; final unit sequence may change.</p></details></article>
+        <article class="coming-card economics-card"><div class="coming-card-top"><span class="coming-icon"><i class="fas fa-chart-line" aria-hidden="true"></i></span><span class="status-pill status-soon">Coming soon</span></div><p class="home-kicker">Social science</p><h4>Economics</h4><p>Understand how people and societies make choices, and use models, evidence, and graphs to examine economic questions.</p><div class="coming-meta"><span><i class="fas fa-user-graduate" aria-hidden="true"></i> Recommended: <b>Grades 11–12</b></span><span><i class="fas fa-layer-group" aria-hidden="true"></i> Course outline</span></div><details class="outline-details"><summary>Preview the unit outline <i class="fas fa-chevron-down" aria-hidden="true"></i></summary><ol><li>Economic Thinking and Scarcity</li><li>Supply, Demand, and Markets</li><li>Production, Costs, and Competition</li><li>Macroeconomic Measures</li><li>Economic Growth and the Business Cycle</li><li>Money, Banking, and Monetary Policy</li><li>Trade and the Global Economy</li></ol><p class="outline-note">Planned topic preview; final unit sequence may change.</p></details></article>
+      </div>
+      <p class="curriculum-note"><i class="fas fa-circle-info" aria-hidden="true"></i> Recommended ages and development outlines are Constarration guidance and previews. Course expectations and sequencing may vary by school system.</p>
+    </div>
+  </section>
+
+  <section class="how-section" id="how-it-works" aria-labelledby="how-title"><div class="home-wrap"><div class="section-heading"><div class="numbered-heading"><span class="section-number">03</span><div><p class="home-kicker">A clear path forward</p><h2 id="how-title">How learning works here</h2></div></div><p>Everything you need to keep moving, all in one place.</p></div><div class="steps-grid"><article><span class="step-number">01</span><span class="step-icon"><i class="fas fa-compass" aria-hidden="true"></i></span><h3>Choose a course</h3><p>Get to know the roadmap and decide what you want to explore.</p></article><article><span class="step-number">02</span><span class="step-icon"><i class="fas fa-lightbulb" aria-hidden="true"></i></span><h3>Learn in small steps</h3><p>Work through approachable lessons at a pace that fits you.</p></article><article><span class="step-number">03</span><span class="step-icon"><i class="fas fa-chart-simple" aria-hidden="true"></i></span><h3>Practise and progress</h3><p>Check your understanding and celebrate each milestone with Starr.</p></article></div></div></section>
+  <section class="final-cta"><div class="final-cta-inner"><img src="assets/star-logo-128.png" alt="" width="60" height="56"><div><p class="home-kicker">Your next chapter starts here</p><h2>Ready to see what you can learn?</h2><p>Join Constarration and start exploring AP Computer Science A.</p></div><a class="home-cta" href="signup.html">Get started <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div></section>
+</main>
+<footer class="site-footer">
+  <div class="site-footer-inner"><div class="footer-brand"><img src="assets/star-logo-128.png" alt="" width="40" height="38"><div><strong>Constarration</strong><p>Lessons, practice and progress tracking for AP Computer Science A, with Starr by your side.</p></div></div><nav class="footer-links" aria-label="Footer"><div><h2>Explore</h2><ul role="list"><li><a href="#courses">Courses</a></li><li><a href="#about">Our mission</a></li><li><a href="#how-it-works">How it works</a></li></ul></div><div><h2>Account</h2><ul role="list"><li><a href="login.html">Log in</a></li><li><a href="signup.html">Create account</a></li></ul></div></nav></div>
+  <div class="footer-bottom"><span>&copy; <span data-year>2026</span> Constarration</span><a href="#main">Back to top</a></div>
+</footer>
 </body>
 </html>
