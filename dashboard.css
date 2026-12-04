@@ -6,6 +6,12 @@
 
 .learning-main { --content-w: 1160px; }
 
+#courses-title { scroll-margin-top: 120px; }
+
+.footer-brand-heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; }
+.footer-brand-heading .footer-tagline { color: #D0D8ED; font-size: .78rem; font-weight: 500; }
+.footer-brand-heading .footer-tagline-dot { margin-right: 10px; color: #9CA3AF; }
+
 /* =========================================================
    HERO
 ========================================================= */
