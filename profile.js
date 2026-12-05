@@ -41,6 +41,8 @@
 
     const preferredNameForm = document.getElementById("preferred-name-form");
     const preferredNameInput = document.getElementById("preferred-name");
+    const accountNameForm = document.getElementById("account-name-form");
+    const accountNameInput = document.getElementById("account-name");
     const photoInput = document.getElementById("profile-photo");
     const resetPhotoButton = document.getElementById("reset-profile-photo");
     const settingsStatus = document.getElementById("profile-settings-status");
@@ -52,7 +54,24 @@
 
     window.Auth.onUser(user => {
         preferredNameInput.value = user?.preferredName || "";
+        accountNameInput.value = user?.originalName || "";
         resetPhotoButton.hidden = !user?.hasCustomPhoto;
+    });
+
+    accountNameForm.addEventListener("submit", async event => {
+        event.preventDefault();
+        const saveButton = accountNameForm.querySelector('button[type="submit"]');
+        saveButton.disabled = true;
+        setSettingsStatus("Saving account name...");
+        try {
+            await window.Auth.updateAccountName(accountNameInput.value);
+            setSettingsStatus("Account name saved.");
+        } catch (error) {
+            console.error("Could not update account name:", error);
+            setSettingsStatus(error.message || "Could not update your account name. Please try again.", true);
+        } finally {
+            saveButton.disabled = false;
+        }
     });
 
     preferredNameForm.addEventListener("submit", async event => {
@@ -214,5 +233,58 @@
         if (dialog.returnValue !== "confirm" || !window.Progress) return;
         Progress.reset();
         window.Site?.toast("Your progress has been reset.");
+    });
+
+    // ---------- account deletion ----------
+
+    const deleteDialog = document.getElementById("delete-account-dialog");
+    const deleteForm = document.getElementById("delete-account-form");
+    const deleteConfirmation = document.getElementById("delete-confirmation");
+    const deletePassword = document.getElementById("delete-password");
+    const deletePasswordWrap = document.getElementById("delete-password-wrap");
+    const deleteStatus = document.getElementById("delete-account-status");
+    const confirmDeleteButton = document.getElementById("confirm-delete-account");
+    let deleteProvider = "";
+
+    document.getElementById("delete-account").addEventListener("click", () => {
+        const user = window.Auth.getCurrentUser();
+        deleteProvider = user?.provider || "Email";
+        deletePasswordWrap.hidden = deleteProvider !== "Email";
+        deletePassword.required = deleteProvider === "Email";
+        deleteForm.reset();
+        confirmDeleteButton.disabled = true;
+        deleteStatus.textContent = deleteProvider !== "Email"
+            ? `You will be asked to sign in with ${deleteProvider} again to verify this request.`
+            : "Enter your current password to verify this request.";
+        deleteDialog.returnValue = "";
+        deleteDialog.showModal();
+        deleteConfirmation.focus();
+    });
+
+    deleteConfirmation.addEventListener("input", () => {
+        confirmDeleteButton.disabled = deleteConfirmation.value.trim() !== "DELETE"
+            || (deleteProvider === "Email" && !deletePassword.value);
+    });
+    deletePassword.addEventListener("input", () => {
+        confirmDeleteButton.disabled = deleteConfirmation.value.trim() !== "DELETE"
+            || (deleteProvider === "Email" && !deletePassword.value);
+    });
+
+    deleteForm.addEventListener("submit", async event => {
+        if (event.submitter?.value !== "confirm") return;
+        event.preventDefault();
+        if (deleteConfirmation.value.trim() !== "DELETE") return;
+
+        confirmDeleteButton.disabled = true;
+        deleteStatus.textContent = "Verifying and deleting your account…";
+        try {
+            await window.Auth.deleteCurrentAccount(deletePassword.value);
+            deleteStatus.textContent = "Your account has been deleted.";
+            window.location.replace("index.html");
+        } catch (error) {
+            console.error("Could not delete account:", error);
+            deleteStatus.textContent = error.message || "Could not delete your account. Please try again.";
+            confirmDeleteButton.disabled = false;
+        }
     });
 })();

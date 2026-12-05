@@ -46,6 +46,30 @@
             </svg>
             <span data-label>Continue with Google</span>
         </button>
+        <button type="button" class="social-btn microsoft" data-auth="microsoft">
+            <svg class="social-icon microsoft-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#F25022" d="M1 1h10v10H1z"/><path fill="#7FBA00" d="M13 1h10v10H13z"/>
+                <path fill="#00A4EF" d="M1 13h10v10H1z"/><path fill="#FFB900" d="M13 13h10v10H13z"/>
+            </svg>
+            <span data-label>Continue with Microsoft</span>
+        </button>
+        <button type="button" class="social-btn yahoo" data-auth="yahoo">
+            <span class="yahoo-mark" aria-hidden="true">y!</span>
+            <span data-label>Continue with Yahoo</span>
+        </button>
+
+        <div class="auth-divider" aria-hidden="true"><span>or sign up with email</span></div>
+
+        <form class="auth-form" data-auth-form="signup">
+            <label for="signup-name">Name</label>
+            <input id="signup-name" name="name" type="text" autocomplete="name" maxlength="80" required>
+            <label for="signup-email">Email</label>
+            <input id="signup-email" name="email" type="email" autocomplete="email" required>
+            <label for="signup-password">Password</label>
+            <input id="signup-password" name="password" type="password" autocomplete="new-password" minlength="8" required aria-describedby="password-hint">
+            <small id="password-hint" class="password-hint">Use at least 8 characters.</small>
+            <button class="email-submit" type="submit">Create account</button>
+        </form>
 
         <p class="links">
             Already have an account? <a href="login.html">Log in</a>

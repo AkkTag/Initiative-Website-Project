@@ -69,7 +69,16 @@
         <section class="panel" aria-labelledby="account-title">
             <div class="panel-head"><h2 id="account-title">Account</h2></div>
             <dl class="detail-list">
-                <div><dt>Name</dt><dd data-auth-original-name>—</dd></div>
+                <div class="account-edit-row">
+                    <dt><label for="account-name">Name</label></dt>
+                    <dd>
+                        <form id="account-name-form" class="profile-preference-form">
+                            <input id="account-name" name="name" type="text" maxlength="80" autocomplete="name" required aria-describedby="account-name-help">
+                            <button type="submit" class="btn btn-primary">Save</button>
+                        </form>
+                        <small id="account-name-help" class="profile-control-help">Your preferred name, if set, is used to address you across the site.</small>
+                    </dd>
+                </div>
                 <div class="account-edit-row">
                     <dt><label for="preferred-name">Preferred name</label></dt>
                     <dd>
@@ -139,10 +148,15 @@
 
         <!-- Danger zone -->
         <section class="panel danger-panel" aria-labelledby="danger-title">
-            <div class="panel-head"><h2 id="danger-title">Reset progress</h2></div>
+            <div class="panel-head"><h2 id="danger-title">Danger zone</h2></div>
             <p class="panel-note">Clear every completed lesson and unit test score for this account. This can't be undone.</p>
             <button type="button" class="btn btn-danger" id="reset-progress">
                 <i class="fas fa-rotate-left" aria-hidden="true"></i> Reset my progress
+            </button>
+            <hr class="danger-divider">
+            <p class="panel-note">Permanently delete your account and saved course data. This can't be undone.</p>
+            <button type="button" class="btn btn-danger" id="delete-account">
+                <i class="fas fa-trash" aria-hidden="true"></i> Delete my account
             </button>
         </section>
 
@@ -193,6 +207,27 @@
         <div class="modal-actions">
             <button type="submit" value="cancel" class="btn btn-ghost" autofocus>Cancel</button>
             <button type="submit" value="confirm" class="btn btn-danger-solid">Reset progress</button>
+        </div>
+    </form>
+</dialog>
+
+<dialog id="delete-account-dialog" class="modal" aria-labelledby="delete-account-title">
+    <form method="dialog" class="modal-inner" id="delete-account-form">
+        <button type="submit" value="cancel" class="modal-close" aria-label="Close">&times;</button>
+        <h2 id="delete-account-title">Permanently delete your account?</h2>
+        <div class="modal-body">
+            <p>This deletes your sign-in and saved profile and course progress. This action cannot be undone.</p>
+            <label for="delete-confirmation">Type <strong>DELETE</strong> to confirm.</label>
+            <input id="delete-confirmation" name="confirmation" type="text" autocomplete="off" required>
+            <div id="delete-password-wrap">
+                <label for="delete-password">Enter your password to verify your identity.</label>
+                <input id="delete-password" name="password" type="password" autocomplete="current-password">
+            </div>
+            <p id="delete-account-status" class="panel-note" role="status" aria-live="polite"></p>
+        </div>
+        <div class="modal-actions">
+            <button type="submit" value="cancel" class="btn btn-ghost" autofocus>Cancel</button>
+            <button type="submit" value="confirm" class="btn btn-danger-solid" id="confirm-delete-account" disabled>Delete account</button>
         </div>
     </form>
 </dialog>

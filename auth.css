@@ -91,6 +91,26 @@
 }
 
 .social-btn[disabled] { opacity: .7; cursor: progress; transform: none; }
+.social-btn + .social-btn { margin-top: 10px; }
+.yahoo-mark { color: #6001D2; font-size: 1.3rem; font-weight: 700; letter-spacing: -.08em; line-height: 1; }
+
+.auth-divider { display: flex; align-items: center; gap: 12px; margin: 18px 0; color: #6b7280; font-size: .78rem; }
+.auth-divider::before, .auth-divider::after { content: ""; flex: 1; height: 1px; background: rgba(37, 59, 115, .18); }
+.auth-form { display: grid; gap: 8px; text-align: left; }
+.auth-form label { margin-top: 4px; color: #29344a; font-size: .82rem; font-weight: 600; }
+.auth-form input { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; background: white; color: #111827; font: inherit; font-size: .9rem; }
+.auth-form input:focus { outline: 3px solid rgba(74, 144, 226, .2); border-color: #4a90e2; }
+.email-submit { min-height: 46px; margin-top: 8px; border: 0; border-radius: 10px; background: linear-gradient(135deg, #556EE6, #4A63D8); color: white; font: inherit; font-weight: 600; cursor: pointer; }
+.email-submit:hover { filter: brightness(.94); }
+.email-submit:disabled { opacity: .7; cursor: progress; }
+.password-hint { color: #64748b; font-size: .75rem; }
+.forgot-password { margin-top: 12px; border: 0; background: transparent; color: #315aa6; font: inherit; font-size: .82rem; text-decoration: underline; cursor: pointer; }
+.auth-notice { margin: 0 0 14px; padding: 10px 12px; border-radius: 10px; background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; font-size: .85rem; text-align: left; }
+
+.auth-card:has(.auth-form) { max-height: min(90vh, 760px); overflow-y: auto; }
+.auth-form ~ .links { margin-top: 18px; }
+
+@media (max-width: 420px) { .auth-card { padding: 24px 20px; } }
 
 .auth-error {
     margin-bottom: 14px;

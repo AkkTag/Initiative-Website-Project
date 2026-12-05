@@ -46,6 +46,28 @@
             </svg>
             <span data-label>Continue with Google</span>
         </button>
+        <button type="button" class="social-btn microsoft" data-auth="microsoft">
+            <svg class="social-icon microsoft-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#F25022" d="M1 1h10v10H1z"/><path fill="#7FBA00" d="M13 1h10v10H13z"/>
+                <path fill="#00A4EF" d="M1 13h10v10H1z"/><path fill="#FFB900" d="M13 13h10v10H13z"/>
+            </svg>
+            <span data-label>Continue with Microsoft</span>
+        </button>
+        <button type="button" class="social-btn yahoo" data-auth="yahoo">
+            <span class="yahoo-mark" aria-hidden="true">y!</span>
+            <span data-label>Continue with Yahoo</span>
+        </button>
+
+        <div class="auth-divider" aria-hidden="true"><span>or continue with email</span></div>
+
+        <form class="auth-form" data-auth-form="login">
+            <label for="login-email">Email</label>
+            <input id="login-email" name="email" type="email" autocomplete="email" required>
+            <label for="login-password">Password</label>
+            <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+            <button class="email-submit" type="submit">Sign in</button>
+        </form>
+        <button class="forgot-password" type="button" data-auth="reset-password">Forgot password?</button>
 
         <p class="links">
             New to Constarration? <a href="signup.html">Create an account</a>

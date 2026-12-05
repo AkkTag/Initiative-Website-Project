@@ -247,6 +247,14 @@
 
 .danger-panel .panel-note { margin-bottom: 16px; }
 
+.danger-divider { border: 0; border-top: 1px solid rgba(220, 38, 38, .16); margin: 22px 0; }
+.danger-panel #delete-account:hover { background: #dc2626; color: #fff; border-color: #dc2626; }
+
+#delete-account-dialog .modal-body label { display: block; margin: 14px 0 6px; color: var(--ink); font-weight: 600; }
+#delete-account-dialog .modal-body input { width: 100%; min-height: 42px; padding: 8px 11px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: white; color: var(--ink); font: inherit; }
+#delete-account-dialog .modal-body input:focus { outline: 3px solid rgba(74, 144, 226, .2); border-color: var(--blue); }
+#delete-account-status { margin-top: 12px; }
+
 /* ---------- Responsive ---------- */
 
 @media (max-width: 860px) {
