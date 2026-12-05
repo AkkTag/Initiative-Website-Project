@@ -489,7 +489,7 @@
         const next = nextLesson();
         const actions = [];
         if (next) actions.push({ label: "Next lesson", onClick: () => goTo(next) });
-        actions.push({ label: "Back to top", primary: false, onClick: () => window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" }) });
+        actions.push({ label: "Back to Top", primary: false, onClick: () => window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" }) });
 
         say(`
             <p>You're in <strong>${esc(pos.unitName)}: ${esc(pos.unit.title)}</strong>,
