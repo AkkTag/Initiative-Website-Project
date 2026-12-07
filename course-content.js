@@ -140,7 +140,10 @@
         const testButton = event.target.closest(".lesson-unit-test");
         if (testButton) {
             if (testButton.classList.contains("is-locked")) {
-                window.Site?.toast("The unit test for this unit is coming soon.");
+                const message = testButton.dataset.unit === "Unit 0"
+                    ? "This unit does not have a unit test."
+                    : "The unit test for this unit is coming soon.";
+                window.Site?.toast(message);
                 return;
             }
             closeDrawer();
@@ -543,10 +546,10 @@
         },
         grade: {
             pill: "Target Audience",
-            title: "Grade 11–12 Recommendation",
+            title: "Grade 8–12 Recommendation",
             icon: '<i class="fas fa-user-graduate"></i>',
             desc: `
-                <p>This course curriculum is designed for <strong>11th and 12th grade high school students</strong> (or students with fundamental algebra and problem-solving skills).</p>
+                <p>The College Board recommends AP Computer Science A for students in <strong>Grades 11–12</strong>. At Constarration, we believe students can begin studying this curriculum from <strong>Grade 8</strong>, especially with a foundation in algebra and problem-solving.</p>
                 <p>It covers object-oriented programming in <strong>Java</strong>, including classes, methods, data structures (Arrays, ArrayLists, 2D Arrays), standard algorithms (Searching, Sorting), and recursion.</p>`
         }
     };

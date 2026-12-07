@@ -15,6 +15,25 @@ lessonContentData["Unit 3"] = {
                 place, centered on a single organizing concept: <strong>abstraction</strong>.
             </p>
 
+            <h3>Learning Objectives</h3>
+
+            <p>By the end of this lesson, you should be able to:</p>
+
+            <table class="content-table">
+                <thead>
+                    <tr>
+                        <th>Objective</th>
+                        <th>What You Should Be Able to Do</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>3.1.A</td>
+                        <td>Represent a program's design in natural language or diagrams that show its classes, including each class's attributes, behaviors, and data and procedural abstractions.</td>
+                    </tr>
+                </tbody>
+            </table>
+
             <div class="vocab-box">
                 <span class="vocab-label">Vocabulary</span>
                 <p><span class="vocab-term">Abstraction:</span> the process of reducing complexity by focusing on the main idea. By hiding details irrelevant to the question at hand and bringing together related and useful details, abstraction reduces complexity and allows one to focus on the idea.</p>
@@ -297,7 +316,7 @@ printStudent(<span style="background:rgba(255,224,122,.22); color:#FFE7A0; paddi
             <table class="content-table">
                 <thead>
                     <tr>
-                        <th colspan="2" style="text-align:center; background:#1E3A8A; color:white;">Student</th>
+                        <th colspan="2" style="text-align:center;">Student</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -338,6 +357,54 @@ printStudent(<span style="background:rgba(255,224,122,.22); color:#FFE7A0; paddi
                     Taking a few minutes to sketch the design in plain language first
                     saves time in the long run.
                 </p>
+            </div>
+
+            <h3>Check Your Understanding</h3>
+
+            <p>Choose or write your answer, then open it to check.</p>
+
+            <p><strong>1. Which is the best example of procedural abstraction?</strong></p>
+            <ul>
+                <li>(A) Calling <code>Math.sqrt</code> without knowing how it is written</li>
+                <li>(B) Declaring an <code>int</code> variable</li>
+                <li>(C) Copying the same code into five places</li>
+                <li>(D) Removing all method names</li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 1</summary>
+                    <p>A. You use the method by knowing what it does, not how.</p>
+                </details>
+            </div>
+
+            <p><strong>2. Which attribute should be a class variable in a <code>Student</code> class?</strong></p>
+            <ul>
+                <li>(A) The student's name</li>
+                <li>(B) The student's grade</li>
+                <li>(C) The total number of students created</li>
+                <li>(D) The student's age</li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 2</summary>
+                    <p>C. It describes the class as a whole.</p>
+                </details>
+            </div>
+
+            <p><strong>3. What is method decomposition?</strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 3</summary>
+                    <p>Breaking a larger behavior into smaller behaviors, each represented by its own method.</p>
+                </details>
+            </div>
+
+            <p><strong>4. How do parameters help with code reuse?</strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 4</summary>
+                    <p>They let one method body work with different input values.</p>
+                </details>
             </div>
 
         </section>
@@ -496,6 +563,25 @@ printStudent(<span style="background:rgba(255,224,122,.22); color:#FFE7A0; paddi
             other people's code.
         </p>
 
+            <h3>Learning Objectives</h3>
+
+            <p>By the end of this lesson, you should be able to:</p>
+
+            <table class="content-table">
+                <thead>
+                    <tr>
+                        <th>Objective</th>
+                        <th>What You Should Be Able to Do</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>3.2.A</td>
+                        <td>Explain the social and ethical implications of computing systems.</td>
+                    </tr>
+                </tbody>
+            </table>
+
         <h3>System Reliability</h3>
 
         <div class="vocab-box">
@@ -602,6 +688,54 @@ printStudent(<span style="background:rgba(255,224,122,.22); color:#FFE7A0; paddi
                 not automatically open source or free to copy into another program.
             </p>
         </div>
+
+            <h3>Check Your Understanding</h3>
+
+            <p>Choose or write your answer, then open it to check.</p>
+
+            <p><strong>1. What is the best way to improve system reliability?</strong></p>
+            <ul>
+                <li>(A) Test only the expected input</li>
+                <li>(B) Test under a variety of conditions</li>
+                <li>(C) Write longer variable names</li>
+                <li>(D) Run the same test many times</li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 1</summary>
+                    <p>B. Varied testing, including edge cases, finds more problems.</p>
+                </details>
+            </div>
+
+            <p><strong>2. A programmer wants to use code that is not published as open source. What is required?</strong></p>
+            <ul>
+                <li>(A) Nothing, if it is visible online</li>
+                <li>(B) Changing the variable names</li>
+                <li>(C) Permission, and often purchasing it</li>
+                <li>(D) Adding a comment</li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 2</summary>
+                    <p>C. Visible code is not automatically free to reuse.</p>
+                </details>
+            </div>
+
+            <p><strong>3. Can a program that works as designed still cause harm? Explain.</strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 3</summary>
+                    <p>Yes. It can have unintended effects on society, the economy or culture, such as excluding some users.</p>
+                </details>
+            </div>
+
+            <p><strong>4. Name two kinds of input you should test besides typical input.</strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 4</summary>
+                    <p>Any two of: extreme values, empty or missing data, unexpected input, boundary cases.</p>
+                </details>
+            </div>
 
     </section>
 
@@ -715,6 +849,25 @@ printStudent(<span style="background:rgba(255,224,122,.22); color:#FFE7A0; paddi
             declared, what its pieces are called, and how the keywords <code>public</code>
             and <code>private</code> control who is allowed to reach in and use them.
         </p>
+
+            <h3>Learning Objectives</h3>
+
+            <p>By the end of this lesson, you should be able to:</p>
+
+            <table class="content-table">
+                <thead>
+                    <tr>
+                        <th>Objective</th>
+                        <th>What You Should Be Able to Do</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>3.3.A</td>
+                        <td>Write code that sets the access and visibility of classes, data, constructors and methods.</td>
+                    </tr>
+                </tbody>
+            </table>
 
         <h3>Data Encapsulation</h3>
 
@@ -903,6 +1056,54 @@ printStudent(<span style="background:rgba(255,224,122,.22); color:#FFE7A0; paddi
             </p>
         </div>
 
+            <h3>Check Your Understanding</h3>
+
+            <p>Choose or write your answer, then open it to check.</p>
+
+            <p><strong>1. Which keyword restricts access to the declaring class?</strong></p>
+            <ul>
+                <li>(A) <code>public</code></li>
+                <li>(B) <code>private</code></li>
+                <li>(C) <code>static</code></li>
+                <li>(D) <code>void</code></li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 1</summary>
+                    <p>B. <code>private</code> members can only be accessed inside the class.</p>
+                </details>
+            </div>
+
+            <p><strong>2. Under usual encapsulation practice, how should instance variables be declared?</strong></p>
+            <ul>
+                <li>(A) <code>public</code></li>
+                <li>(B) <code>private</code></li>
+                <li>(C) <code>static</code></li>
+                <li>(D) <code>void</code></li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 2</summary>
+                    <p>B. This keeps the object's data protected.</p>
+                </details>
+            </div>
+
+            <p><strong>3. What is data encapsulation?</strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 3</summary>
+                    <p>Keeping the implementation details of a class hidden from external classes.</p>
+                </details>
+            </div>
+
+            <p><strong>4. When might a method be made <code>private</code>?</strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 4</summary>
+                    <p>When it is a helper method that only the class itself needs.</p>
+                </details>
+            </div>
+
     </section>
 
     <section id="questions" class="lesson-section">
@@ -1025,6 +1226,25 @@ printStudent(<span style="background:rgba(255,224,122,.22); color:#FFE7A0; paddi
             for, how it relates to an object's <em>state</em>, and what Java does
             automatically when a class doesn't define one at all.
         </p>
+
+            <h3>Learning Objectives</h3>
+
+            <p>By the end of this lesson, you should be able to:</p>
+
+            <table class="content-table">
+                <thead>
+                    <tr>
+                        <th>Objective</th>
+                        <th>What You Should Be Able to Do</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>3.4.A</td>
+                        <td>Write code that declares instance variables for the attributes to be initialized in a class's constructors.</td>
+                    </tr>
+                </tbody>
+            </table>
 
         <h3>Object State and the Has-A Relationship</h3>
 
@@ -1252,6 +1472,54 @@ printStudent(<span style="background:rgba(255,224,122,.22); color:#FFE7A0; paddi
             </p>
         </div>
 
+            <h3>Check Your Understanding</h3>
+
+            <p>Choose or write your answer, then open it to check.</p>
+
+            <p><strong>1. A class has no written constructor and has an instance variable <code>boolean done</code>. What is its value in a new object?</strong></p>
+            <ul>
+                <li>(A) <code>true</code></li>
+                <li>(B) <code>false</code></li>
+                <li>(C) <code>null</code></li>
+                <li>(D) It does not compile</li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 1</summary>
+                    <p>B. The default value of a <code>boolean</code> instance variable is <code>false</code>.</p>
+                </details>
+            </div>
+
+            <p><strong>2. A class declares only <code>public Box(int size)</code>. What happens with <code>new Box()</code>?</strong></p>
+            <ul>
+                <li>(A) <code>size</code> is set to <code>0</code></li>
+                <li>(B) It returns <code>null</code></li>
+                <li>(C) It does not compile</li>
+                <li>(D) It runs the other constructor</li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 2</summary>
+                    <p>C. Java provides a default constructor only when no constructor is written.</p>
+                </details>
+            </div>
+
+            <p><strong>3. What is an object's state?</strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 3</summary>
+                    <p>Its attributes and their values at a given time.</p>
+                </details>
+            </div>
+
+            <p><strong>4. Why should a constructor copy a mutable <code>ArrayList</code> parameter?</strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 4</summary>
+                    <p>So that later changes to the original list do not change the object's state, and the reverse.</p>
+                </details>
+            </div>
+
     </section>
 
     <section id="questions" class="lesson-section">
@@ -1376,6 +1644,25 @@ printStudent(<span style="background:rgba(255,224,122,.22); color:#FFE7A0; paddi
                 changes flow of control, and how two specific kinds of methods —
                 accessors and mutators — each serve a distinct role in class design.
             </p>
+
+            <h3>Learning Objectives</h3>
+
+            <p>By the end of this lesson, you should be able to:</p>
+
+            <table class="content-table">
+                <thead>
+                    <tr>
+                        <th>Objective</th>
+                        <th>What You Should Be Able to Do</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>3.5.A</td>
+                        <td>Write methods in a class that define an object's behaviors using primitive values, and determine the result of calling them.</td>
+                    </tr>
+                </tbody>
+            </table>
  
             <h3>void Methods</h3>
  
@@ -1727,7 +2014,65 @@ System.out.println("After method: " + score);  <span style="color:#6B7280;">// s
                     the returned value to overwrite the original.
                 </p>
             </div>
- 
+
+            <h3>Check Your Understanding</h3>
+
+            <p>Choose or write your answer, then open it to check.</p>
+
+            <p><strong>1. What does this code print?</strong></p>
+            <div style="background:#0F172A; border-radius:14px; padding:24px 30px; margin:22px 0 16px; max-width:900px; overflow-x:auto; box-shadow:0 8px 20px rgba(0,0,0,.18);">
+                <pre style="margin:0; font-family:'Courier New', monospace; font-size:16px; line-height:2; color:#E5E7EB; white-space:pre;">public static void addTen(int n) {
+    n += 10;
+}
+
+// in main
+int x = 5;
+addTen(x);
+System.out.println(x);</pre>
+            </div>
+            <ul>
+                <li>(A) <code>5</code></li>
+                <li>(B) <code>10</code></li>
+                <li>(C) <code>15</code></li>
+                <li>(D) It does not compile</li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 1</summary>
+                    <p>A. The method changes only its copy of the value.</p>
+                </details>
+            </div>
+
+            <p><strong>2. Which method is a mutator?</strong></p>
+            <ul>
+                <li>(A) <code>public int getAge()</code></li>
+                <li>(B) <code>public void setAge(int a)</code></li>
+                <li>(C) <code>public String toString()</code></li>
+                <li>(D) <code>public boolean isAdult()</code></li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 2</summary>
+                    <p>B. It is meant to change an instance variable.</p>
+                </details>
+            </div>
+
+            <p><strong>3. What happens when a <code>return</code> statement runs inside a loop in a method?</strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 3</summary>
+                    <p>The method exits immediately, ending the loop too.</p>
+                </details>
+            </div>
+
+            <p><strong>4. Write an accessor method for a private instance variable <code>String title</code>.</strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 4</summary>
+                    <p><code>public String getTitle() { return title; }</code></p>
+                </details>
+            </div>
+
         </section>
  
         <section id="questions" class="lesson-section">
@@ -1869,6 +2214,25 @@ System.out.println("After method: " + score);  <span style="color:#6B7280;">// s
                 happens when the argument is an object reference instead of a primitive,
                 and the rules are meaningfully different.
             </p>
+
+            <h3>Learning Objectives</h3>
+
+            <p>By the end of this lesson, you should be able to:</p>
+
+            <table class="content-table">
+                <thead>
+                    <tr>
+                        <th>Objective</th>
+                        <th>What You Should Be Able to Do</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>3.6.A</td>
+                        <td>Write methods in a class that define an object's behaviors using object references, and determine the result of calling them.</td>
+                    </tr>
+                </tbody>
+            </table>
  
             <h3>Revisiting the Difference: Primitive vs. Reference</h3>
  
@@ -2122,7 +2486,55 @@ public class Gradebook {
                     inside the same class that declared the field private.
                 </p>
             </div>
- 
+
+            <h3>Check Your Understanding</h3>
+
+            <p>Choose or write your answer, then open it to check.</p>
+
+            <p><strong>1. A method receives a reference to a mutable object and calls a mutator on it. What does the caller see?</strong></p>
+            <ul>
+                <li>(A) No change, because the object was copied</li>
+                <li>(B) The changed object</li>
+                <li>(C) A <code>null</code> reference</li>
+                <li>(D) A compile-time error</li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 1</summary>
+                    <p>B. The parameter and the argument refer to the same object.</p>
+                </details>
+            </div>
+
+            <p><strong>2. What is returned when a method returns an object?</strong></p>
+            <ul>
+                <li>(A) A copy of the object</li>
+                <li>(B) A reference to the object</li>
+                <li>(C) Only the first instance variable</li>
+                <li>(D) Nothing</li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 2</summary>
+                    <p>B. No new copy of the object is made.</p>
+                </details>
+            </div>
+
+            <p><strong>3. Can a method in class <code>Gradebook</code> directly access a private variable of a <code>Student</code> parameter?</strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 3</summary>
+                    <p>No. It must use a public method of <code>Student</code>, since the parameter is a different type from the enclosing class.</p>
+                </details>
+            </div>
+
+            <p><strong>4. When should a method modify a mutable object passed to it?</strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 4</summary>
+                    <p>Only when the specification requires it.</p>
+                </details>
+            </div>
+
         </section>
  
         <section id="questions" class="lesson-section">
@@ -2274,6 +2686,29 @@ public class Gradebook {
                 <strong>class variables</strong> and <strong>class methods</strong>,
                 both of which are marked with the <code>static</code> keyword.
             </p>
+
+            <h3>Learning Objectives</h3>
+
+            <p>By the end of this lesson, you should be able to:</p>
+
+            <table class="content-table">
+                <thead>
+                    <tr>
+                        <th>Objective</th>
+                        <th>What You Should Be Able to Do</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>3.7.A</td>
+                        <td>Write class methods that define the behaviors of a class.</td>
+                    </tr>
+                    <tr>
+                        <td>3.7.B</td>
+                        <td>Write code that declares the class variables belonging to a class.</td>
+                    </tr>
+                </tbody>
+            </table>
  
             <h3>Class Variables</h3>
  
@@ -2543,7 +2978,55 @@ MathConstants.PI = 3.0;                      <span style="color:#6B7280;">// ✗
                     truly unchangeable.
                 </p>
             </div>
- 
+
+            <h3>Check Your Understanding</h3>
+
+            <p>Choose or write your answer, then open it to check.</p>
+
+            <p><strong>1. A class has <code>private static int count = 0;</code> and its constructor runs <code>count++;</code>. What is <code>count</code> after three objects are created?</strong></p>
+            <ul>
+                <li>(A) <code>0</code></li>
+                <li>(B) <code>1</code></li>
+                <li>(C) <code>3</code></li>
+                <li>(D) Each object has a different value</li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 1</summary>
+                    <p>C. All objects share one copy.</p>
+                </details>
+            </div>
+
+            <p><strong>2. Which can a static method do without being passed an object?</strong></p>
+            <ul>
+                <li>(A) Read an instance variable</li>
+                <li>(B) Call an instance method</li>
+                <li>(C) Change a class variable</li>
+                <li>(D) Use <code>this</code></li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 2</summary>
+                    <p>C. Class variables belong to the class.</p>
+                </details>
+            </div>
+
+            <p><strong>3. What happens if you try to assign a new value to a <code>final</code> variable after it is initialized?</strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 3</summary>
+                    <p>The code does not compile.</p>
+                </details>
+            </div>
+
+            <p><strong>4. A class <code>Game</code> has a public static variable <code>highScore</code>. How should another class access it?</strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 4</summary>
+                    <p><code>Game.highScore</code></p>
+                </details>
+            </div>
+
         </section>
  
         <section id="questions" class="lesson-section">
@@ -2690,6 +3173,25 @@ MathConstants.PI = 3.0;                      <span style="color:#6B7280;">// ✗
             up constantly once constructors and methods start taking parameters.
         </p>
 
+            <h3>Learning Objectives</h3>
+
+            <p>By the end of this lesson, you should be able to:</p>
+
+            <table class="content-table">
+                <thead>
+                    <tr>
+                        <th>Objective</th>
+                        <th>What You Should Be Able to Do</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>3.8.A</td>
+                        <td>Explain where variables can be used in code.</td>
+                    </tr>
+                </tbody>
+            </table>
+
         <h3>Local Variables</h3>
 
         <div class="vocab-box">
@@ -2835,6 +3337,63 @@ MathConstants.PI = 3.0;                      <span style="color:#6B7280;">// ✗
             conflicts.
         </p>
 
+            <h3>Check Your Understanding</h3>
+
+            <p>Choose or write your answer, then open it to check.</p>
+
+            <p><strong>1. Where can a method's parameter be used?</strong></p>
+            <ul>
+                <li>(A) Anywhere in the program</li>
+                <li>(B) Only within that method</li>
+                <li>(C) In any method of the same class</li>
+                <li>(D) Only in the constructor</li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 1</summary>
+                    <p>B. Parameters are local variables.</p>
+                </details>
+            </div>
+
+            <p><strong>2. What is <code>total</code> after <code>new Tally(8)</code> is created?</strong></p>
+            <div style="background:#0F172A; border-radius:14px; padding:24px 30px; margin:22px 0 16px; max-width:900px; overflow-x:auto; box-shadow:0 8px 20px rgba(0,0,0,.18);">
+                <pre style="margin:0; font-family:'Courier New', monospace; font-size:16px; line-height:2; color:#E5E7EB; white-space:pre;">public class Tally {
+    private int total;
+
+    public Tally(int total) {
+        total = total;
+    }
+}</pre>
+            </div>
+            <ul>
+                <li>(A) <code>8</code></li>
+                <li>(B) <code>0</code></li>
+                <li>(C) <code>null</code></li>
+                <li>(D) It does not compile</li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 2</summary>
+                    <p>B. The parameter shadows the instance variable, so the instance variable keeps its default.</p>
+                </details>
+            </div>
+
+            <p><strong>3. How would you fix the constructor in question 2?</strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 3</summary>
+                    <p>Write <code>this.total = total;</code></p>
+                </details>
+            </div>
+
+            <p><strong>4. Can a local variable be declared <code>private</code>?</strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 4</summary>
+                    <p>No. Access keywords cannot be used on local variables.</p>
+                </details>
+            </div>
+
     </section>
 
     <section id="questions" class="lesson-section">
@@ -2957,6 +3516,25 @@ MathConstants.PI = 3.0;                      <span style="color:#6B7280;">// ✗
             glimpse. This lesson looks at what <code>this</code> actually is, what else
             it's used for, and one important place it doesn't exist at all.
         </p>
+
+            <h3>Learning Objectives</h3>
+
+            <p>By the end of this lesson, you should be able to:</p>
+
+            <table class="content-table">
+                <thead>
+                    <tr>
+                        <th>Objective</th>
+                        <th>What You Should Be Able to Do</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>3.9.A</td>
+                        <td>Write self-referencing expressions in code, and determine their results.</td>
+                    </tr>
+                </tbody>
+            </table>
 
         <h3>this as a Reference to the Current Object</h3>
 
@@ -3112,6 +3690,54 @@ MathConstants.PI = 3.0;                      <span style="color:#6B7280;">// ✗
                 operate on a specific object's instance variables.
             </p>
         </div>
+
+            <h3>Check Your Understanding</h3>
+
+            <p>Choose or write your answer, then open it to check.</p>
+
+            <p><strong>1. What does <code>this</code> refer to inside an instance method?</strong></p>
+            <ul>
+                <li>(A) The class file</li>
+                <li>(B) The object the method was called on</li>
+                <li>(C) The first object ever created</li>
+                <li>(D) The method's return value</li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 1</summary>
+                    <p>B. It refers to the current object.</p>
+                </details>
+            </div>
+
+            <p><strong>2. In which place can <code>this</code> not be used?</strong></p>
+            <ul>
+                <li>(A) A constructor</li>
+                <li>(B) An instance method</li>
+                <li>(C) A static method</li>
+                <li>(D) A mutator method</li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 2</summary>
+                    <p>C. Class methods have no <code>this</code> reference.</p>
+                </details>
+            </div>
+
+            <p><strong>3. What does <code>roster.add(this);</code> pass to <code>add</code>?</strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 3</summary>
+                    <p>A reference to the current object, not a copy of it.</p>
+                </details>
+            </div>
+
+            <p><strong>4. In <code>this.name = name;</code>, what does each side refer to?</strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 4</summary>
+                    <p><code>this.name</code> is the instance variable. <code>name</code> is the local variable or parameter.</p>
+                </details>
+            </div>
 
     </section>
 

@@ -523,7 +523,7 @@ html.drawer-open { overflow: hidden; }
 .jqr-table code { white-space: normal; }
 
 .jqr-table .jqr-group td {
-    background: var(--blue-deep);
+    background: var(--blue);
     color: white;
     font-weight: 700;
     font-size: .85rem;
@@ -532,7 +532,7 @@ html.drawer-open { overflow: hidden; }
     padding: 10px 18px;
 }
 
-.jqr-table .jqr-group:hover td { background: var(--blue-deep); }
+.jqr-table .jqr-group:hover td { background: var(--blue); }
 
 .jqr-table td:first-child { width: 38%; }
 

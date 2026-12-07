@@ -13,6 +13,33 @@ lessonContentData["Unit 1"] = {
                 computer can run.
             </p>
 
+            <h3>Learning Objectives</h3>
+
+            <p>By the end of this lesson, you should be able to:</p>
+
+            <table class="content-table">
+                <thead>
+                    <tr>
+                        <th>Objective</th>
+                        <th>What You Should Be Able to Do</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1.1.A</td>
+                        <td>Describe everyday patterns and algorithms using written language or diagrams.</td>
+                    </tr>
+                    <tr>
+                        <td>1.1.B</td>
+                        <td>Explain how code is compiled and then run.</td>
+                    </tr>
+                    <tr>
+                        <td>1.1.C</td>
+                        <td>Identify the different types of programming errors.</td>
+                    </tr>
+                </tbody>
+            </table>
+
             <h3>Algorithms and Sequencing</h3>
 
             <p>
@@ -126,6 +153,54 @@ lessonContentData["Unit 1"] = {
                     <strong>logic error</strong> means your code runs fine but gives you the
                     wrong answer.
                 </p>
+            </div>
+
+            <h3>Check Your Understanding</h3>
+
+            <p>Choose or write your answer, then open it to check.</p>
+
+            <p><strong>1. Which error is caught by the compiler before the program can run?</strong></p>
+            <ul>
+                <li>(A) Dividing an <code>int</code> by zero</li>
+                <li>(B) A missing semicolon</li>
+                <li>(C) Using the wrong formula for an average</li>
+                <li>(D) Reading a file at the wrong time of day</li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 1</summary>
+                    <p>B. A missing semicolon breaks the rules of the language, so it is a syntax error.</p>
+                </details>
+            </div>
+
+            <p><strong>2. A program runs without crashing but reports that 2 + 2 is 5. What type of error is this?</strong></p>
+            <ul>
+                <li>(A) Syntax error</li>
+                <li>(B) Run-time error</li>
+                <li>(C) Logic error</li>
+                <li>(D) Compile-time error</li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 2</summary>
+                    <p>C. The program runs, but its algorithm produces the wrong result.</p>
+                </details>
+            </div>
+
+            <p><strong>3. What does sequencing define in an algorithm?</strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 3</summary>
+                    <p>The order in which the steps of a process are completed, one at a time.</p>
+                </details>
+            </div>
+
+            <p><strong>4. How is a run-time error different from a syntax error?</strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 4</summary>
+                    <p>A syntax error is caught by the compiler before the program runs. A run-time error happens during execution and typically ends the program abnormally.</p>
+                </details>
             </div>
 
         </section>
@@ -270,6 +345,29 @@ lessonContentData["Unit 1"] = {
                 correctly. That's where data types and variables come in.
             </p>
 
+            <h3>Learning Objectives</h3>
+
+            <p>By the end of this lesson, you should be able to:</p>
+
+            <table class="content-table">
+                <thead>
+                    <tr>
+                        <th>Objective</th>
+                        <th>What You Should Be Able to Do</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1.2.A</td>
+                        <td>Choose the most suitable data type category for a given specification.</td>
+                    </tr>
+                    <tr>
+                        <td>1.2.B</td>
+                        <td>Write code that declares variables to store numbers and Boolean values.</td>
+                    </tr>
+                </tbody>
+            </table>
+
             <div class="vocab-box">
                 <span class="vocab-label">Vocabulary</span>
                 <p><span class="vocab-term">Data Type:</span> a set of values and a corresponding set of operations on those values. Data types can be categorized as either primitive or reference.</p>
@@ -389,6 +487,54 @@ lessonContentData["Unit 1"] = {
                 program — the data type itself, however, never changes once declared.
             </p>
 
+            <h3>Check Your Understanding</h3>
+
+            <p>Choose or write your answer, then open it to check.</p>
+
+            <p><strong>1. Which of these is a reference type?</strong></p>
+            <ul>
+                <li>(A) <code>int</code></li>
+                <li>(B) <code>double</code></li>
+                <li>(C) <code>boolean</code></li>
+                <li>(D) <code>String</code></li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 1</summary>
+                    <p>D. <code>String</code> is a reference type. The other three are primitive types.</p>
+                </details>
+            </div>
+
+            <p><strong>2. Which declaration is best for storing whether a student has passed?</strong></p>
+            <ul>
+                <li>(A) <code>int passed = "yes";</code></li>
+                <li>(B) <code>boolean passed = true;</code></li>
+                <li>(C) <code>double passed = true;</code></li>
+                <li>(D) <code>boolean passed = "true";</code></li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 2</summary>
+                    <p>B. A <code>boolean</code> holds <code>true</code> or <code>false</code>, written without quotation marks.</p>
+                </details>
+            </div>
+
+            <p><strong>3. What is the difference between what a primitive variable and a reference variable store?</strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 3</summary>
+                    <p>A primitive variable stores the value itself. A reference variable stores a reference to where an object's data is in memory.</p>
+                </details>
+            </div>
+
+            <p><strong>4. Which data type would you use for a price such as 4.75, and why?</strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 4</summary>
+                    <p><code>double</code>, because it stores real numbers, including decimals.</p>
+                </details>
+            </div>
+
         </section>
 
         <section id="questions" class="lesson-section">
@@ -503,6 +649,33 @@ lessonContentData["Unit 1"] = {
                 also worth learning how to build up more complex values using
                 <strong>arithmetic expressions</strong>.
             </p>
+
+            <h3>Learning Objectives</h3>
+
+            <p>By the end of this lesson, you should be able to:</p>
+
+            <table class="content-table">
+                <thead>
+                    <tr>
+                        <th>Objective</th>
+                        <th>What You Should Be Able to Do</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1.3.A</td>
+                        <td>Write code that produces output, and determine what will be displayed.</td>
+                    </tr>
+                    <tr>
+                        <td>1.3.B</td>
+                        <td>Write code that uses string literals, and determine the result.</td>
+                    </tr>
+                    <tr>
+                        <td>1.3.C</td>
+                        <td>Write arithmetic expressions in code, and determine their results.</td>
+                    </tr>
+                </tbody>
+            </table>
 
             <h3>Why We Use Print Statements</h3>
 
@@ -707,6 +880,59 @@ lessonContentData["Unit 1"] = {
                 </p>
             </div>
 
+            <h3>Check Your Understanding</h3>
+
+            <p>Choose or write your answer, then open it to check.</p>
+
+            <p><strong>1. What is the value of <code>17 / 5 + 17 % 5</code>?</strong></p>
+            <ul>
+                <li>(A) <code>5</code></li>
+                <li>(B) <code>5.4</code></li>
+                <li>(C) <code>3</code></li>
+                <li>(D) <code>7</code></li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 1</summary>
+                    <p>A. <code>17 / 5</code> is <code>3</code> and <code>17 % 5</code> is <code>2</code>, so the sum is <code>5</code>.</p>
+                </details>
+            </div>
+
+            <p><strong>2. What does this code print?</strong></p>
+            <div style="background:#0F172A; border-radius:14px; padding:24px 30px; margin:22px 0 16px; max-width:900px; overflow-x:auto; box-shadow:0 8px 20px rgba(0,0,0,.18);">
+                <pre style="margin:0; font-family:'Courier New', monospace; font-size:16px; line-height:2; color:#E5E7EB; white-space:pre;">System.out.print("A");
+System.out.println("B");
+System.out.print("C");</pre>
+            </div>
+            <ul>
+                <li>(A) <code>ABC</code> on one line</li>
+                <li>(B) <code>AB</code> on one line, then <code>C</code> on the next</li>
+                <li>(C) <code>A</code>, <code>B</code> and <code>C</code> on three lines</li>
+                <li>(D) <code>A</code> on one line, then <code>BC</code> on the next</li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 2</summary>
+                    <p>B. Only <code>println</code> moves to a new line, and it does so after printing <code>B</code>.</p>
+                </details>
+            </div>
+
+            <p><strong>3. Write a statement that prints the text <code>She said "hi"</code> including the quotation marks.</strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 3</summary>
+                    <p><code>System.out.println("She said \\"hi\\"");</code></p>
+                </details>
+            </div>
+
+            <p><strong>4. Why do <code>7 / 2</code> and <code>7.0 / 2</code> give different results?</strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 4</summary>
+                    <p><code>7 / 2</code> uses two <code>int</code> values, so the decimal part is discarded and the result is <code>3</code>. <code>7.0 / 2</code> includes a <code>double</code>, so the result is <code>3.5</code>.</p>
+                </details>
+            </div>
+
         </section>
 
         <section id="questions" class="lesson-section">
@@ -841,6 +1067,29 @@ lessonContentData["Unit 1"] = {
                 variable, whether that value comes from your code or from something the
                 user types, you need an assignment statement.
             </p>
+
+            <h3>Learning Objectives</h3>
+
+            <p>By the end of this lesson, you should be able to:</p>
+
+            <table class="content-table">
+                <thead>
+                    <tr>
+                        <th>Objective</th>
+                        <th>What You Should Be Able to Do</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1.4.A</td>
+                        <td>Write assignment statements that use expressions, and determine the value stored in the variable.</td>
+                    </tr>
+                    <tr>
+                        <td>1.4.B</td>
+                        <td>Write code that reads input.</td>
+                    </tr>
+                </tbody>
+            </table>
 
             <h3>The Assignment Operator</h3>
 
@@ -989,6 +1238,60 @@ lessonContentData["Unit 1"] = {
                 </p>
             </div>
 
+            <h3>Check Your Understanding</h3>
+
+            <p>Choose or write your answer, then open it to check.</p>
+
+            <p><strong>1. What is the value of <code>x</code> after this code runs?</strong></p>
+            <div style="background:#0F172A; border-radius:14px; padding:24px 30px; margin:22px 0 16px; max-width:900px; overflow-x:auto; box-shadow:0 8px 20px rgba(0,0,0,.18);">
+                <pre style="margin:0; font-family:'Courier New', monospace; font-size:16px; line-height:2; color:#E5E7EB; white-space:pre;">int x = 4;
+int y = 10;
+x = y;
+y = 7;</pre>
+            </div>
+            <ul>
+                <li>(A) <code>4</code></li>
+                <li>(B) <code>7</code></li>
+                <li>(C) <code>10</code></li>
+                <li>(D) <code>17</code></li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 1</summary>
+                    <p>C. <code>x = y;</code> copies the value <code>10</code> into <code>x</code>. Changing <code>y</code> later does not change <code>x</code>.</p>
+                </details>
+            </div>
+
+            <p><strong>2. Which variable can be assigned <code>null</code>?</strong></p>
+            <ul>
+                <li>(A) <code>int count</code></li>
+                <li>(B) <code>double total</code></li>
+                <li>(C) <code>boolean done</code></li>
+                <li>(D) <code>String name</code></li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 2</summary>
+                    <p>D. Only reference types can be <code>null</code>.</p>
+                </details>
+            </div>
+
+            <p><strong>3. Given <code>Scanner input = new Scanner(System.in);</code>, write a statement that reads a whole number into a variable called <code>age</code>.</strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 3</summary>
+                    <p><code>int age = input.nextInt();</code></p>
+                </details>
+            </div>
+
+            <p><strong>4. What does the <code>=</code> operator do in Java?</strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 4</summary>
+                    <p>It evaluates the expression on the right and stores that value in the variable on the left.</p>
+                </details>
+            </div>
+
         </section>
 
         <section id="questions" class="lesson-section">
@@ -1102,6 +1405,33 @@ lessonContentData["Unit 1"] = {
                 stored in memory will affect the result you get, whether you intend it to
                 or not.
             </p>
+
+            <h3>Learning Objectives</h3>
+
+            <p>By the end of this lesson, you should be able to:</p>
+
+            <table class="content-table">
+                <thead>
+                    <tr>
+                        <th>Objective</th>
+                        <th>What You Should Be Able to Do</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1.5.A</td>
+                        <td>Write code that casts primitive values to other primitive types in arithmetic expressions, and determine the value produced.</td>
+                    </tr>
+                    <tr>
+                        <td>1.5.B</td>
+                        <td>Describe when an integer expression produces a value that is out of range.</td>
+                    </tr>
+                    <tr>
+                        <td>1.5.C</td>
+                        <td>Describe the conditions that limit the accuracy of expressions.</td>
+                    </tr>
+                </tbody>
+            </table>
 
             <h3>Casting Between Types</h3>
 
@@ -1264,6 +1594,54 @@ lessonContentData["Unit 1"] = {
                 </p>
             </div>
 
+            <h3>Check Your Understanding</h3>
+
+            <p>Choose or write your answer, then open it to check.</p>
+
+            <p><strong>1. What is the value of <code>(int) -3.8</code>?</strong></p>
+            <ul>
+                <li>(A) <code>-4</code></li>
+                <li>(B) <code>-3</code></li>
+                <li>(C) <code>3</code></li>
+                <li>(D) <code>4</code></li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 1</summary>
+                    <p>B. Casting to <code>int</code> truncates toward zero.</p>
+                </details>
+            </div>
+
+            <p><strong>2. What is the value of <code>Integer.MAX_VALUE + 1</code>?</strong></p>
+            <ul>
+                <li>(A) <code>Integer.MIN_VALUE</code></li>
+                <li>(B) <code>Integer.MAX_VALUE</code></li>
+                <li>(C) <code>0</code></li>
+                <li>(D) The program will not compile</li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 2</summary>
+                    <p>A. Integer overflow wraps around to the smallest <code>int</code> value.</p>
+                </details>
+            </div>
+
+            <p><strong>3. What is the difference between <code>(double) 7 / 2</code> and <code>(double) (7 / 2)</code>?</strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 3</summary>
+                    <p>The first casts <code>7</code> before dividing and gives <code>3.5</code>. The second does integer division first and then casts, giving <code>3.0</code>.</p>
+                </details>
+            </div>
+
+            <p><strong>4. Write an expression that rounds a non-negative <code>double</code> named <code>x</code> to the nearest integer.</strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 4</summary>
+                    <p><code>(int) (x + 0.5)</code></p>
+                </details>
+            </div>
+
         </section>
 
         <section id="questions" class="lesson-section">
@@ -1384,6 +1762,25 @@ lessonContentData["Unit 1"] = {
                 <strong>compound assignment operators</strong>, which combine an
                 arithmetic operation and an assignment into a single step.
             </p>
+
+            <h3>Learning Objectives</h3>
+
+            <p>By the end of this lesson, you should be able to:</p>
+
+            <table class="content-table">
+                <thead>
+                    <tr>
+                        <th>Objective</th>
+                        <th>What You Should Be Able to Do</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1.6.A</td>
+                        <td>Write assignment statements with compound assignment operators, and determine the value stored in the variable.</td>
+                    </tr>
+                </tbody>
+            </table>
 
             <div class="vocab-box">
                 <span class="vocab-label">Vocabulary</span>
@@ -1507,6 +1904,60 @@ lessonContentData["Unit 1"] = {
                     a variable by exactly 1. If you need to step by 2 or more, you'll need
                     <code>+=</code> or <code>-=</code> instead.
                 </p>
+            </div>
+
+            <h3>Check Your Understanding</h3>
+
+            <p>Choose or write your answer, then open it to check.</p>
+
+            <p><strong>1. What is the value of <code>n</code> after this code runs?</strong></p>
+            <div style="background:#0F172A; border-radius:14px; padding:24px 30px; margin:22px 0 16px; max-width:900px; overflow-x:auto; box-shadow:0 8px 20px rgba(0,0,0,.18);">
+                <pre style="margin:0; font-family:'Courier New', monospace; font-size:16px; line-height:2; color:#E5E7EB; white-space:pre;">int n = 10;
+n += 5;
+n /= 4;
+n++;</pre>
+            </div>
+            <ul>
+                <li>(A) <code>3</code></li>
+                <li>(B) <code>4</code></li>
+                <li>(C) <code>4.75</code></li>
+                <li>(D) <code>5</code></li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 1</summary>
+                    <p>B. <code>n</code> becomes <code>15</code>, then <code>3</code> by integer division, then <code>4</code>.</p>
+                </details>
+            </div>
+
+            <p><strong>2. Which statement is equivalent to <code>total %= 3;</code>?</strong></p>
+            <ul>
+                <li>(A) <code>total = 3 % total;</code></li>
+                <li>(B) <code>total = total / 3;</code></li>
+                <li>(C) <code>total = total % 3;</code></li>
+                <li>(D) <code>total = total - 3;</code></li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 2</summary>
+                    <p>C. The remainder of <code>total</code> divided by <code>3</code> is stored back in <code>total</code>.</p>
+                </details>
+            </div>
+
+            <p><strong>3. Rewrite <code>price = price * 2;</code> using a compound assignment operator.</strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 3</summary>
+                    <p><code>price *= 2;</code></p>
+                </details>
+            </div>
+
+            <p><strong>4. Can <code>++</code> be used to increase a variable by 2 in one use? What could you write instead?</strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 4</summary>
+                    <p>No. <code>++</code> adds exactly 1. Use <code>+= 2</code> instead.</p>
+                </details>
             </div>
 
         </section>
@@ -1643,6 +2094,25 @@ lessonContentData["Unit 1"] = {
                 as important as knowing how to write your own.
             </p>
 
+            <h3>Learning Objectives</h3>
+
+            <p>By the end of this lesson, you should be able to:</p>
+
+            <table class="content-table">
+                <thead>
+                    <tr>
+                        <th>Objective</th>
+                        <th>What You Should Be Able to Do</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1.7.A</td>
+                        <td>Identify the attributes and behaviors of a class found in the libraries of an API.</td>
+                    </tr>
+                </tbody>
+            </table>
+
             <div class="vocab-box">
                 <span class="vocab-label">Vocabulary</span>
                 <p><span class="vocab-term">Library:</span> a collection of classes. Libraries group related classes together so they can be reused across many different programs.</p>
@@ -1737,6 +2207,54 @@ lessonContentData["Unit 1"] = {
                     behaviors (what methods it offers) — this split is exactly how the AP
                     CSA exam expects you to describe a class found in a library.
                 </p>
+            </div>
+
+            <h3>Check Your Understanding</h3>
+
+            <p>Choose or write your answer, then open it to check.</p>
+
+            <p><strong>1. What is a library?</strong></p>
+            <ul>
+                <li>(A) A single method</li>
+                <li>(B) A collection of classes</li>
+                <li>(C) A variable that stores objects</li>
+                <li>(D) A type of error</li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 1</summary>
+                    <p>B. A library is a collection of related, reusable classes.</p>
+                </details>
+            </div>
+
+            <p><strong>2. In a class, what are behaviors defined by?</strong></p>
+            <ul>
+                <li>(A) Methods</li>
+                <li>(B) Comments</li>
+                <li>(C) Packages</li>
+                <li>(D) Literals</li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 2</summary>
+                    <p>A. Methods define what objects of a class can do.</p>
+                </details>
+            </div>
+
+            <p><strong>3. What does an API tell a programmer?</strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 3</summary>
+                    <p>How to use the classes in a library, without needing to know how they are implemented.</p>
+                </details>
+            </div>
+
+            <p><strong>4. For a <code>String</code> object, give one attribute and one behavior.</strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 4</summary>
+                    <p>Attribute: the sequence of characters it stores. Behavior: a method such as <code>length()</code> or <code>substring()</code>.</p>
+                </details>
             </div>
 
         </section>
@@ -1872,6 +2390,25 @@ lessonContentData["Unit 1"] = {
                 <strong>postconditions</strong>.
             </p>
 
+            <h3>Learning Objectives</h3>
+
+            <p>By the end of this lesson, you should be able to:</p>
+
+            <table class="content-table">
+                <thead>
+                    <tr>
+                        <th>Objective</th>
+                        <th>What You Should Be Able to Do</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1.8.A</td>
+                        <td>Use comments to describe what code does and how it is used.</td>
+                    </tr>
+                </tbody>
+            </table>
+
             <div class="vocab-box">
                 <span class="vocab-label">Vocabulary</span>
                 <p><span class="vocab-term">Comment:</span> text written for both the original programmer and other programmers to understand the code and its functionality, but which is ignored by the compiler and not executed when the program runs.</p>
@@ -1990,6 +2527,54 @@ lessonContentData["Unit 1"] = {
                     might be that the input is non-negative. A postcondition might be that
                     the returned value, when squared, equals the original input.
                 </p>
+            </div>
+
+            <h3>Check Your Understanding</h3>
+
+            <p>Choose or write your answer, then open it to check.</p>
+
+            <p><strong>1. Which symbol begins a Javadoc comment?</strong></p>
+            <ul>
+                <li>(A) <code>//</code></li>
+                <li>(B) <code>/*</code></li>
+                <li>(C) <code>/**</code></li>
+                <li>(D) <code>##</code></li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 1</summary>
+                    <p>C. A Javadoc comment starts with <code>/**</code> and ends with <code>*/</code>.</p>
+                </details>
+            </div>
+
+            <p><strong>2. When must a precondition be true?</strong></p>
+            <ul>
+                <li>(A) Just before the method runs</li>
+                <li>(B) Only after the method returns</li>
+                <li>(C) Only while the program compiles</li>
+                <li>(D) Never</li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 2</summary>
+                    <p>A. A precondition must be true just before execution for the method to behave as expected.</p>
+                </details>
+            </div>
+
+            <p><strong>3. Do comments change how a program runs? Explain.</strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 3</summary>
+                    <p>No. The compiler ignores comments. They are written for people.</p>
+                </details>
+            </div>
+
+            <p><strong>4. A method returns the larger of two numbers. Describe a postcondition for it.</strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 4</summary>
+                    <p>The returned value equals one of the two inputs and is greater than or equal to both.</p>
+                </details>
             </div>
 
         </section>
@@ -2122,6 +2707,29 @@ lessonContentData["Unit 1"] = {
                 or writing a method definition becomes a matter of recognizing each part
                 rather than guessing at syntax.
             </p>
+
+            <h3>Learning Objectives</h3>
+
+            <p>By the end of this lesson, you should be able to:</p>
+
+            <table class="content-table">
+                <thead>
+                    <tr>
+                        <th>Objective</th>
+                        <th>What You Should Be Able to Do</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1.9.A</td>
+                        <td>Use documentation and method signatures to identify the correct method to call.</td>
+                    </tr>
+                    <tr>
+                        <td>1.9.B</td>
+                        <td>Describe how to call methods.</td>
+                    </tr>
+                </tbody>
+            </table>
 
             <div class="vocab-box">
                 <span class="vocab-label">Vocabulary</span>
@@ -2294,6 +2902,54 @@ lessonContentData["Unit 1"] = {
                 </p>
             </div>
 
+            <h3>Check Your Understanding</h3>
+
+            <p>Choose or write your answer, then open it to check.</p>
+
+            <p><strong>1. What is the signature of <code>public double average(int a, int b)</code>?</strong></p>
+            <ul>
+                <li>(A) <code>double average(int a, int b)</code></li>
+                <li>(B) <code>average(int, int)</code></li>
+                <li>(C) <code>average(a, b)</code></li>
+                <li>(D) <code>double average</code></li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 1</summary>
+                    <p>B. A signature is the method name and the ordered list of parameter types.</p>
+                </details>
+            </div>
+
+            <p><strong>2. Which statement causes a compile-time error if <code>showMenu</code> is a <code>void</code> method with no parameters?</strong></p>
+            <ul>
+                <li>(A) <code>showMenu();</code></li>
+                <li>(B) <code>int choice = showMenu();</code></li>
+                <li>(C) Both of these</li>
+                <li>(D) Neither of these</li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 2</summary>
+                    <p>B. A <code>void</code> method returns no value, so there is nothing to store.</p>
+                </details>
+            </div>
+
+            <p><strong>3. What is the difference between a <code>void</code> method and a non-void method?</strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 3</summary>
+                    <p>A <code>void</code> method returns no value. A non-void method returns a value of the type named in its header.</p>
+                </details>
+            </div>
+
+            <p><strong>4. Do <code>add(int x, int y)</code> and <code>add(int first, int second)</code> have different signatures?</strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 4</summary>
+                    <p>No. Parameter names are not part of the signature, and both are <code>add(int, int)</code>.</p>
+                </details>
+            </div>
+
         </section>
 
         <section id="questions" class="lesson-section">
@@ -2414,6 +3070,25 @@ lessonContentData["Unit 1"] = {
                 <code>static</code> is what marks a method as one.
             </p>
 
+            <h3>Learning Objectives</h3>
+
+            <p>By the end of this lesson, you should be able to:</p>
+
+            <table class="content-table">
+                <thead>
+                    <tr>
+                        <th>Objective</th>
+                        <th>What You Should Be Able to Do</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1.10.A</td>
+                        <td>Write code that calls class methods, and determine the result of those calls.</td>
+                    </tr>
+                </tbody>
+            </table>
+
             <div class="vocab-box">
                 <span class="vocab-label">Vocabulary</span>
                 <p><span class="vocab-term">Class method:</span> a method associated with the class itself, not with instances of the class. Class methods include the keyword <code>static</code> in the header before the method name.</p>
@@ -2496,6 +3171,54 @@ lessonContentData["Unit 1"] = {
                     own classes with a mix of <code>static</code> and non-<code>static</code>
                     members in Unit 3.
                 </p>
+            </div>
+
+            <h3>Check Your Understanding</h3>
+
+            <p>Choose or write your answer, then open it to check.</p>
+
+            <p><strong>1. Which keyword marks a method as a class method?</strong></p>
+            <ul>
+                <li>(A) <code>class</code></li>
+                <li>(B) <code>void</code></li>
+                <li>(C) <code>static</code></li>
+                <li>(D) <code>new</code></li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 1</summary>
+                    <p>C. Class methods include <code>static</code> in the header.</p>
+                </details>
+            </div>
+
+            <p><strong>2. A class named <code>Helper</code> has a public static method <code>reset()</code>. How is it normally called from another class?</strong></p>
+            <ul>
+                <li>(A) <code>reset.Helper();</code></li>
+                <li>(B) <code>Helper.reset();</code></li>
+                <li>(C) <code>new reset();</code></li>
+                <li>(D) <code>static reset();</code></li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 2</summary>
+                    <p>B. Use the class name, the dot operator and the method name.</p>
+                </details>
+            </div>
+
+            <p><strong>3. When can the class name be left out of a class method call?</strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 3</summary>
+                    <p>When the call is made inside the class that defines the method.</p>
+                </details>
+            </div>
+
+            <p><strong>4. Do you need to create an object before calling <code>Math.sqrt(16)</code>? Why?</strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 4</summary>
+                    <p>No. <code>sqrt</code> is a class method, so it belongs to the <code>Math</code> class itself.</p>
+                </details>
             </div>
 
         </section>
@@ -2616,6 +3339,25 @@ lessonContentData["Unit 1"] = {
                 which is why you've been able to use <code>Math</code> methods this whole
                 time without ever importing anything.
             </p>
+
+            <h3>Learning Objectives</h3>
+
+            <p>By the end of this lesson, you should be able to:</p>
+
+            <table class="content-table">
+                <thead>
+                    <tr>
+                        <th>Objective</th>
+                        <th>What You Should Be Able to Do</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1.11.A</td>
+                        <td>Write expressions that call built-in math library methods, and determine the value produced.</td>
+                    </tr>
+                </tbody>
+            </table>
 
             <h3>Why Every Math Method Is static</h3>
 
@@ -2880,6 +3622,54 @@ lessonContentData["Unit 1"] = {
                 </p>
             </div>
 
+            <h3>Check Your Understanding</h3>
+
+            <p>Choose or write your answer, then open it to check.</p>
+
+            <p><strong>1. Which expression gives a random integer from 5 to 10, inclusive?</strong></p>
+            <ul>
+                <li>(A) <code>(int) (Math.random() * 5) + 5</code></li>
+                <li>(B) <code>(int) (Math.random() * 6) + 5</code></li>
+                <li>(C) <code>(int) (Math.random() * 10) + 5</code></li>
+                <li>(D) <code>(int) Math.random() * 6 + 5</code></li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 1</summary>
+                    <p>B. There are 6 possible values, starting at 5.</p>
+                </details>
+            </div>
+
+            <p><strong>2. What is the value of <code>Math.pow(2, 3) + Math.abs(-4)</code>?</strong></p>
+            <ul>
+                <li>(A) <code>10.0</code></li>
+                <li>(B) <code>12</code></li>
+                <li>(C) <code>12.0</code></li>
+                <li>(D) <code>13.0</code></li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 2</summary>
+                    <p>C. <code>Math.pow</code> gives <code>8.0</code>, and adding <code>4</code> gives <code>12.0</code>.</p>
+                </details>
+            </div>
+
+            <p><strong>3. What range of values can <code>Math.random()</code> return?</strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 3</summary>
+                    <p>A <code>double</code> greater than or equal to <code>0.0</code> and less than <code>1.0</code>.</p>
+                </details>
+            </div>
+
+            <p><strong>4. Why does <code>(int) Math.random() * 10</code> always evaluate to <code>0</code>?</strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 4</summary>
+                    <p>The cast applies to <code>Math.random()</code> first, turning it into <code>0</code> before the multiplication.</p>
+                </details>
+            </div>
+
         </section>
 
         <section id="questions" class="lesson-section">
@@ -3017,6 +3807,29 @@ lessonContentData["Unit 1"] = {
                 something concrete: an <strong>object</strong>, which is a specific
                 instance of a class with its own stored data and behaviors.
             </p>
+
+            <h3>Learning Objectives</h3>
+
+            <p>By the end of this lesson, you should be able to:</p>
+
+            <table class="content-table">
+                <thead>
+                    <tr>
+                        <th>Objective</th>
+                        <th>What You Should Be Able to Do</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1.12.A</td>
+                        <td>Explain how a class and an object are related.</td>
+                    </tr>
+                    <tr>
+                        <td>1.12.B</td>
+                        <td>Write code that declares variables to store reference types.</td>
+                    </tr>
+                </tbody>
+            </table>
 
             <div class="vocab-box">
                 <span class="vocab-label">Vocabulary</span>
@@ -3248,6 +4061,54 @@ lessonContentData["Unit 1"] = {
                 uses references.
             </p>
 
+            <h3>Check Your Understanding</h3>
+
+            <p>Choose or write your answer, then open it to check.</p>
+
+            <p><strong>1. Which best describes the relationship between a class and an object?</strong></p>
+            <ul>
+                <li>(A) An object is a blueprint for a class</li>
+                <li>(B) A class is a blueprint, and an object is an instance of it</li>
+                <li>(C) They are two names for the same thing</li>
+                <li>(D) A class can have only one object</li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 1</summary>
+                    <p>B. A class defines the model, and each object is a specific instance.</p>
+                </details>
+            </div>
+
+            <p><strong>2. If <code>Dog</code> extends <code>Animal</code>, which statement is true?</strong></p>
+            <ul>
+                <li>(A) <code>Animal</code> is the subclass</li>
+                <li>(B) <code>Dog</code> is the superclass</li>
+                <li>(C) <code>Dog</code> is the subclass</li>
+                <li>(D) Neither class inherits anything</li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 2</summary>
+                    <p>C. The class that extends another is the subclass.</p>
+                </details>
+            </div>
+
+            <p><strong>3. Two variables refer to the same object. What happens if the object is changed through one of them?</strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 3</summary>
+                    <p>The change is visible through both, because they refer to the same object.</p>
+                </details>
+            </div>
+
+            <p><strong>4. What is the name of the class at the root of the Java class hierarchy?</strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 4</summary>
+                    <p><code>Object</code></p>
+                </details>
+            </div>
+
         </section>
 
         <section id="questions" class="lesson-section">
@@ -3356,6 +4217,33 @@ lessonContentData["Unit 1"] = {
                 special block of code that runs whenever a new object is created, and
                 whose entire purpose is to set up that object's initial state.
             </p>
+
+            <h3>Learning Objectives</h3>
+
+            <p>By the end of this lesson, you should be able to:</p>
+
+            <table class="content-table">
+                <thead>
+                    <tr>
+                        <th>Objective</th>
+                        <th>What You Should Be Able to Do</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1.13.A</td>
+                        <td>Use a constructor's signature to identify which constructor is being called.</td>
+                    </tr>
+                    <tr>
+                        <td>1.13.B</td>
+                        <td>Write code that declares variables of the correct types to hold object references.</td>
+                    </tr>
+                    <tr>
+                        <td>1.13.C</td>
+                        <td>Write code that creates an object by calling a constructor.</td>
+                    </tr>
+                </tbody>
+            </table>
 
             <div class="vocab-box">
                 <span class="vocab-label">Vocabulary</span>
@@ -3680,6 +4568,54 @@ lessonContentData["Unit 1"] = {
                 </p>
             </div>
 
+            <h3>Check Your Understanding</h3>
+
+            <p>Choose or write your answer, then open it to check.</p>
+
+            <p><strong>1. Which statement correctly creates a <code>Car</code> object, given the constructor <code>Car(String color, int speed)</code>?</strong></p>
+            <ul>
+                <li>(A) <code>Car c = Car("red", 0);</code></li>
+                <li>(B) <code>Car c = new Car(0, "red");</code></li>
+                <li>(C) <code>Car c = new Car("red", 0);</code></li>
+                <li>(D) <code>new c = Car("red", 0);</code></li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 1</summary>
+                    <p>C. It uses <code>new</code>, and the arguments match the parameters in type and order.</p>
+                </details>
+            </div>
+
+            <p><strong>2. What does a variable hold after <code>Car c = null;</code>?</strong></p>
+            <ul>
+                <li>(A) An empty <code>Car</code> object</li>
+                <li>(B) A reference to no object</li>
+                <li>(C) The number <code>0</code></li>
+                <li>(D) A default <code>Car</code> object</li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 2</summary>
+                    <p>B. <code>null</code> means the variable is not associated with any object.</p>
+                </details>
+            </div>
+
+            <p><strong>3. What is the difference between a parameter and an argument?</strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 3</summary>
+                    <p>A parameter is the variable listed in the constructor header. An argument is the value passed in the call.</p>
+                </details>
+            </div>
+
+            <p><strong>4. What does it mean for a constructor to be overloaded?</strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 4</summary>
+                    <p>The class has multiple constructors with different signatures.</p>
+                </details>
+            </div>
+
         </section>
 
         <section id="questions" class="lesson-section">
@@ -3818,6 +4754,25 @@ lessonContentData["Unit 1"] = {
                 confusing.
             </p>
 
+            <h3>Learning Objectives</h3>
+
+            <p>By the end of this lesson, you should be able to:</p>
+
+            <table class="content-table">
+                <thead>
+                    <tr>
+                        <th>Objective</th>
+                        <th>What You Should Be Able to Do</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1.14.A</td>
+                        <td>Write code that calls instance methods, and determine the result of those calls.</td>
+                    </tr>
+                </tbody>
+            </table>
+
             <h3>What an Instance Method Is</h3>
 
             <div class="vocab-box">
@@ -3927,6 +4882,58 @@ lessonContentData["Unit 1"] = {
                 </tbody>
             </table>
 
+            <h3>Check Your Understanding</h3>
+
+            <p>Choose or write your answer, then open it to check.</p>
+
+            <p><strong>1. Which is a call to an instance method, given <code>String word = "star";</code>?</strong></p>
+            <ul>
+                <li>(A) <code>Math.sqrt(4)</code></li>
+                <li>(B) <code>word.length()</code></li>
+                <li>(C) <code>length(word)</code></li>
+                <li>(D) <code>Math.random()</code></li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 1</summary>
+                    <p>B. <code>length</code> is called on the object that <code>word</code> refers to.</p>
+                </details>
+            </div>
+
+            <p><strong>2. What happens when this code is compiled and run?</strong></p>
+            <div style="background:#0F172A; border-radius:14px; padding:24px 30px; margin:22px 0 16px; max-width:900px; overflow-x:auto; box-shadow:0 8px 20px rgba(0,0,0,.18);">
+                <pre style="margin:0; font-family:'Courier New', monospace; font-size:16px; line-height:2; color:#E5E7EB; white-space:pre;">String s = null;
+System.out.println(s.length());</pre>
+            </div>
+            <ul>
+                <li>(A) It prints <code>0</code></li>
+                <li>(B) It prints <code>null</code></li>
+                <li>(C) It does not compile</li>
+                <li>(D) It compiles, then throws a <code>NullPointerException</code></li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 2</summary>
+                    <p>D. There is no object for <code>length</code> to be called on.</p>
+                </details>
+            </div>
+
+            <p><strong>3. What goes to the left of the dot in an instance method call, and in a class method call?</strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 3</summary>
+                    <p>An instance method call has an object reference on the left. A class method call has the class name.</p>
+                </details>
+            </div>
+
+            <p><strong>4. Write a statement that stores the uppercase version of the <code>String</code> variable <code>name</code> in a variable called <code>loud</code>.</strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 4</summary>
+                    <p><code>String loud = name.toUpperCase();</code></p>
+                </details>
+            </div>
+
         </section>
 
         <section id="questions" class="lesson-section">
@@ -4026,6 +5033,29 @@ lessonContentData["Unit 1"] = {
                 comparing names, or extracting part of a word, the <code>String</code> class
                 is doing a lot of the heavy lifting in the background.
             </p>
+
+            <h3>Learning Objectives</h3>
+
+            <p>By the end of this lesson, you should be able to:</p>
+
+            <table class="content-table">
+                <thead>
+                    <tr>
+                        <th>Objective</th>
+                        <th>What You Should Be Able to Do</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1.15.A</td>
+                        <td>Write code that creates and combines <code>String</code> objects, and determine the result.</td>
+                    </tr>
+                    <tr>
+                        <td>1.15.B</td>
+                        <td>Write code that calls methods on <code>String</code> objects, and determine the result of those calls.</td>
+                    </tr>
+                </tbody>
+            </table>
 
             <div class="vocab-box">
                 <span class="vocab-label">Vocabulary</span>
@@ -4279,6 +5309,59 @@ lessonContentData["Unit 1"] = {
                     <code>to</code> value is not included in the result, but the index values
                     still have to stay within valid bounds.
                 </p>
+            </div>
+
+            <h3>Check Your Understanding</h3>
+
+            <p>Choose or write your answer, then open it to check.</p>
+
+            <p><strong>1. What is the value of <code>"computer".substring(3, 6)</code>?</strong></p>
+            <ul>
+                <li>(A) <code>"mpu"</code></li>
+                <li>(B) <code>"put"</code></li>
+                <li>(C) <code>"pute"</code></li>
+                <li>(D) <code>"omp"</code></li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 1</summary>
+                    <p>B. It starts at index 3 and stops before index 6.</p>
+                </details>
+            </div>
+
+            <p><strong>2. What does this code print?</strong></p>
+            <div style="background:#0F172A; border-radius:14px; padding:24px 30px; margin:22px 0 16px; max-width:900px; overflow-x:auto; box-shadow:0 8px 20px rgba(0,0,0,.18);">
+                <pre style="margin:0; font-family:'Courier New', monospace; font-size:16px; line-height:2; color:#E5E7EB; white-space:pre;">String s = "hi";
+s.substring(0, 1);
+System.out.println(s);</pre>
+            </div>
+            <ul>
+                <li>(A) <code>h</code></li>
+                <li>(B) <code>i</code></li>
+                <li>(C) <code>hi</code></li>
+                <li>(D) An error</li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 2</summary>
+                    <p>C. Strings are immutable and the returned substring was never stored.</p>
+                </details>
+            </div>
+
+            <p><strong>3. What does <code>1 + 2 + "3" + 4 + 5</code> evaluate to?</strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 3</summary>
+                    <p><code>"3345"</code>. The first <code>+</code> adds numbers, and everything after the <code>String</code> is concatenated.</p>
+                </details>
+            </div>
+
+            <p><strong>4. What does <code>indexOf</code> return when the text it searches for is not found?</strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 4</summary>
+                    <p><code>-1</code></p>
+                </details>
             </div>
 
         </section>

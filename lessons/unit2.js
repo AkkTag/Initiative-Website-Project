@@ -16,6 +16,25 @@ lessonContentData["Unit 2"] = {
                 up every algorithm you'll write for the rest of this course.
             </p>
 
+            <h3>Learning Objectives</h3>
+
+            <p>By the end of this lesson, you should be able to:</p>
+
+            <table class="content-table">
+                <thead>
+                    <tr>
+                        <th>Objective</th>
+                        <th>What You Should Be Able to Do</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>2.1.A</td>
+                        <td>Describe everyday patterns and algorithms that involve selection and repetition using written language or diagrams.</td>
+                    </tr>
+                </tbody>
+            </table>
+
             <div class="vocab-box">
                 <span class="vocab-label">Vocabulary</span>
                 <p><span class="vocab-term">Sequencing:</span> defines the order in which the steps of a process are completed. Steps in a process are completed one at a time.</p>
@@ -156,6 +175,54 @@ lessonContentData["Unit 2"] = {
                 translating it into Java — a skill this course will keep coming back to as
                 algorithms grow more complex.
             </p>
+
+            <h3>Check Your Understanding</h3>
+
+            <p>Choose or write your answer, then open it to check.</p>
+
+            <p><strong>1. Which building block of algorithms makes a choice based on a true or false decision?</strong></p>
+            <ul>
+                <li>(A) Sequencing</li>
+                <li>(B) Selection</li>
+                <li>(C) Repetition</li>
+                <li>(D) Compilation</li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 1</summary>
+                    <p>B. Selection decides how execution proceeds.</p>
+                </details>
+            </div>
+
+            <p><strong>2. "Keep adding water until the bottle is full" is mainly an example of which building block?</strong></p>
+            <ul>
+                <li>(A) Sequencing</li>
+                <li>(B) Selection</li>
+                <li>(C) Repetition</li>
+                <li>(D) Declaration</li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 2</summary>
+                    <p>C. The action repeats until the desired outcome is reached.</p>
+                </details>
+            </div>
+
+            <p><strong>3. Why does the order of steps in an algorithm matter?</strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 3</summary>
+                    <p>Each step depends on what has happened before it, so reordering steps can change the outcome.</p>
+                </details>
+            </div>
+
+            <p><strong>4. Describe an everyday task that uses selection.</strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 4</summary>
+                    <p>Sample answer: if it is cold outside, wear a coat; otherwise, leave it at home.</p>
+                </details>
+            </div>
 
         </section>
 
@@ -307,6 +374,25 @@ lessonContentData["Unit 2"] = {
                 tools used to compare values and produce an actual true or false result
                 that Java can act on.
             </p>
+
+            <h3>Learning Objectives</h3>
+
+            <p>By the end of this lesson, you should be able to:</p>
+
+            <table class="content-table">
+                <thead>
+                    <tr>
+                        <th>Objective</th>
+                        <th>What You Should Be Able to Do</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>2.2.A</td>
+                        <td>Write Boolean expressions with relational operators, and determine their results.</td>
+                    </tr>
+                </tbody>
+            </table>
 
             <div class="vocab-box">
                 <span class="vocab-label">Vocabulary</span>
@@ -540,6 +626,59 @@ lessonContentData["Unit 2"] = {
                 </p>
             </div>
 
+            <h3>Check Your Understanding</h3>
+
+            <p>Choose or write your answer, then open it to check.</p>
+
+            <p><strong>1. Which expression evaluates to <code>false</code>?</strong></p>
+            <ul>
+                <li>(A) <code>5 &gt;= 5</code></li>
+                <li>(B) <code>4 != 3</code></li>
+                <li>(C) <code>7 &lt; 7</code></li>
+                <li>(D) <code>2 + 2 == 4</code></li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 1</summary>
+                    <p>C. <code>7</code> is not strictly less than <code>7</code>.</p>
+                </details>
+            </div>
+
+            <p><strong>2. What does this code print?</strong></p>
+            <div style="background:#0F172A; border-radius:14px; padding:24px 30px; margin:22px 0 16px; max-width:900px; overflow-x:auto; box-shadow:0 8px 20px rgba(0,0,0,.18);">
+                <pre style="margin:0; font-family:'Courier New', monospace; font-size:16px; line-height:2; color:#E5E7EB; white-space:pre;">int a = 8;
+boolean even = a % 2 == 0;
+System.out.println(even);</pre>
+            </div>
+            <ul>
+                <li>(A) <code>true</code></li>
+                <li>(B) <code>false</code></li>
+                <li>(C) <code>0</code></li>
+                <li>(D) <code>8</code></li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 2</summary>
+                    <p>A. The remainder is <code>0</code>, so the comparison is <code>true</code>.</p>
+                </details>
+            </div>
+
+            <p><strong>3. What is the difference between <code>=</code> and <code>==</code>?</strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 3</summary>
+                    <p><code>=</code> assigns a value to a variable. <code>==</code> compares two values and produces a Boolean result.</p>
+                </details>
+            </div>
+
+            <p><strong>4. What does <code>==</code> compare when used with two reference variables?</strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 4</summary>
+                    <p>Whether both variables refer to the same object.</p>
+                </details>
+            </div>
+
         </section>
 
         <section id="questions" class="lesson-section">
@@ -679,6 +818,25 @@ lessonContentData["Unit 2"] = {
                 two different segments of code, depending on whether a condition is
                 <code>true</code> or <code>false</code>.
             </p>
+
+            <h3>Learning Objectives</h3>
+
+            <p>By the end of this lesson, you should be able to:</p>
+
+            <table class="content-table">
+                <thead>
+                    <tr>
+                        <th>Objective</th>
+                        <th>What You Should Be Able to Do</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>2.3.A</td>
+                        <td>Use selection statements to represent branching logic in code, and determine the result.</td>
+                    </tr>
+                </tbody>
+            </table>
 
             <div class="vocab-box">
                 <span class="vocab-label">Vocabulary</span>
@@ -904,6 +1062,61 @@ lessonContentData["Unit 2"] = {
                 </p>
             </div>
 
+            <h3>Check Your Understanding</h3>
+
+            <p>Choose or write your answer, then open it to check.</p>
+
+            <p><strong>1. What is printed when <code>temp</code> is <code>32</code>?</strong></p>
+            <div style="background:#0F172A; border-radius:14px; padding:24px 30px; margin:22px 0 16px; max-width:900px; overflow-x:auto; box-shadow:0 8px 20px rgba(0,0,0,.18);">
+                <pre style="margin:0; font-family:'Courier New', monospace; font-size:16px; line-height:2; color:#E5E7EB; white-space:pre;">if (temp &lt; 32) {
+    System.out.println("Freezing");
+} else {
+    System.out.println("Above freezing");
+}</pre>
+            </div>
+            <ul>
+                <li>(A) <code>Freezing</code></li>
+                <li>(B) <code>Above freezing</code></li>
+                <li>(C) Both messages</li>
+                <li>(D) Nothing</li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 1</summary>
+                    <p>B. <code>32 &lt; 32</code> is <code>false</code>, so the <code>else</code> body runs.</p>
+                </details>
+            </div>
+
+            <p><strong>2. When does the body of a one-way <code>if</code> statement run?</strong></p>
+            <ul>
+                <li>(A) Always</li>
+                <li>(B) Only when the condition is <code>false</code></li>
+                <li>(C) Only when the condition is <code>true</code></li>
+                <li>(D) Only once per program</li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 2</summary>
+                    <p>C. If the condition is <code>false</code>, the body is skipped.</p>
+                </details>
+            </div>
+
+            <p><strong>3. Write an <code>if</code> statement that prints <code>Positive</code> when the <code>int</code> variable <code>n</code> is greater than zero.</strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 3</summary>
+                    <p><code>if (n &gt; 0) { System.out.println("Positive"); }</code></p>
+                </details>
+            </div>
+
+            <p><strong>4. In an <code>if-else</code> statement, can both bodies run during the same pass?</strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 4</summary>
+                    <p>No. Exactly one of the two bodies runs.</p>
+                </details>
+            </div>
+
         </section>
 
         <section id="questions" class="lesson-section">
@@ -1041,6 +1254,25 @@ lessonContentData["Unit 2"] = {
                 be placed inside one another, and how that nesting can be extended into a
                 third form of selection: the <code>if-else-if</code> statement.
             </p>
+
+            <h3>Learning Objectives</h3>
+
+            <p>By the end of this lesson, you should be able to:</p>
+
+            <table class="content-table">
+                <thead>
+                    <tr>
+                        <th>Objective</th>
+                        <th>What You Should Be Able to Do</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>2.4.A</td>
+                        <td>Write code that represents nested branching logic, and determine the result.</td>
+                    </tr>
+                </tbody>
+            </table>
 
             <div class="vocab-box">
                 <span class="vocab-label">Vocabulary</span>
@@ -1286,6 +1518,61 @@ lessonContentData["Unit 2"] = {
                 </p>
             </div>
 
+            <h3>Check Your Understanding</h3>
+
+            <p>Choose or write your answer, then open it to check.</p>
+
+            <p><strong>1. What is printed when <code>score</code> is <code>85</code>?</strong></p>
+            <div style="background:#0F172A; border-radius:14px; padding:24px 30px; margin:22px 0 16px; max-width:900px; overflow-x:auto; box-shadow:0 8px 20px rgba(0,0,0,.18);">
+                <pre style="margin:0; font-family:'Courier New', monospace; font-size:16px; line-height:2; color:#E5E7EB; white-space:pre;">if (score &gt;= 70) {
+    System.out.println("C");
+} else if (score &gt;= 80) {
+    System.out.println("B");
+}</pre>
+            </div>
+            <ul>
+                <li>(A) <code>B</code></li>
+                <li>(B) <code>C</code></li>
+                <li>(C) <code>C</code> and then <code>B</code></li>
+                <li>(D) Nothing</li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 1</summary>
+                    <p>B. The first true condition wins, so the rest of the chain is skipped.</p>
+                </details>
+            </div>
+
+            <p><strong>2. When is the condition of a nested <code>if</code> evaluated?</strong></p>
+            <ul>
+                <li>(A) Before the outer condition</li>
+                <li>(B) Only when execution reaches it inside the outer body</li>
+                <li>(C) Always, no matter what</li>
+                <li>(D) Only after the program ends</li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 2</summary>
+                    <p>B. It is only evaluated if execution enters the enclosing body.</p>
+                </details>
+            </div>
+
+            <p><strong>3. In an <code>if-else-if</code> chain with no final <code>else</code>, what happens when every condition is <code>false</code>?</strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 3</summary>
+                    <p>None of the bodies run.</p>
+                </details>
+            </div>
+
+            <p><strong>4. How could you fix the chain in question 1 so that a score of 85 prints <code>B</code>?</strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 4</summary>
+                    <p>Check <code>score &gt;= 80</code> first, then <code>score &gt;= 70</code>.</p>
+                </details>
+            </div>
+
         </section>
 
         <section id="questions" class="lesson-section">
@@ -1428,6 +1715,25 @@ lessonContentData["Unit 2"] = {
                 operators</strong> are what let Boolean expressions be combined this way
                 into a single, larger Boolean expression.
             </p>
+
+            <h3>Learning Objectives</h3>
+
+            <p>By the end of this lesson, you should be able to:</p>
+
+            <table class="content-table">
+                <thead>
+                    <tr>
+                        <th>Objective</th>
+                        <th>What You Should Be Able to Do</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>2.5.A</td>
+                        <td>Write compound Boolean expressions in code, and determine their results.</td>
+                    </tr>
+                </tbody>
+            </table>
 
             <div class="vocab-box">
                 <span class="vocab-label">Vocabulary</span>
@@ -1769,6 +2075,54 @@ lessonContentData["Unit 2"] = {
                 </p>
             </div>
 
+            <h3>Check Your Understanding</h3>
+
+            <p>Choose or write your answer, then open it to check.</p>
+
+            <p><strong>1. Which values make <code>a &amp;&amp; !b</code> evaluate to <code>true</code>?</strong></p>
+            <ul>
+                <li>(A) <code>a</code> is <code>true</code> and <code>b</code> is <code>true</code></li>
+                <li>(B) <code>a</code> is <code>true</code> and <code>b</code> is <code>false</code></li>
+                <li>(C) <code>a</code> is <code>false</code> and <code>b</code> is <code>true</code></li>
+                <li>(D) <code>a</code> is <code>false</code> and <code>b</code> is <code>false</code></li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 1</summary>
+                    <p>B. Both <code>a</code> and <code>!b</code> must be <code>true</code>.</p>
+                </details>
+            </div>
+
+            <p><strong>2. What is the value of <code>true || false &amp;&amp; false</code>?</strong></p>
+            <ul>
+                <li>(A) <code>true</code></li>
+                <li>(B) <code>false</code></li>
+                <li>(C) It does not compile</li>
+                <li>(D) It depends on the program</li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 2</summary>
+                    <p>A. <code>&amp;&amp;</code> is evaluated before <code>||</code>.</p>
+                </details>
+            </div>
+
+            <p><strong>3. Why is <code>x != 0 &amp;&amp; 10 / x &gt; 1</code> safe when <code>x</code> is <code>0</code>?</strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 3</summary>
+                    <p>Short-circuit evaluation: <code>x != 0</code> is <code>false</code>, so <code>10 / x</code> is never evaluated.</p>
+                </details>
+            </div>
+
+            <p><strong>4. Write a Boolean expression that is <code>true</code> when <code>age</code> is from 13 to 19, inclusive.</strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 4</summary>
+                    <p><code>age &gt;= 13 &amp;&amp; age &lt;= 19</code></p>
+                </details>
+            </div>
+
         </section>
 
         <section id="questions" class="lesson-section">
@@ -1909,6 +2263,29 @@ lessonContentData["Unit 2"] = {
                 law, and a separate but related topic: how object references are compared
                 using <code>==</code> and <code>!=</code>.
             </p>
+
+            <h3>Learning Objectives</h3>
+
+            <p>By the end of this lesson, you should be able to:</p>
+
+            <table class="content-table">
+                <thead>
+                    <tr>
+                        <th>Objective</th>
+                        <th>What You Should Be Able to Do</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>2.6.A</td>
+                        <td>Compare Boolean expressions that are equivalent.</td>
+                    </tr>
+                    <tr>
+                        <td>2.6.B</td>
+                        <td>Write Boolean expressions that compare object references, and determine their results.</td>
+                    </tr>
+                </tbody>
+            </table>
 
             <div class="vocab-box">
                 <span class="vocab-label">Vocabulary</span>
@@ -2264,6 +2641,59 @@ System.out.println(s1.equals(s2));  <span style="color:#6B7280;">// true — sam
                 </p>
             </div>
 
+            <h3>Check Your Understanding</h3>
+
+            <p>Choose or write your answer, then open it to check.</p>
+
+            <p><strong>1. Which expression is equivalent to <code>!(a || b)</code>?</strong></p>
+            <ul>
+                <li>(A) <code>!a || !b</code></li>
+                <li>(B) <code>!a &amp;&amp; !b</code></li>
+                <li>(C) <code>a &amp;&amp; b</code></li>
+                <li>(D) <code>!a || b</code></li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 1</summary>
+                    <p>B. De Morgan's law negates both parts and changes <code>||</code> to <code>&amp;&amp;</code>.</p>
+                </details>
+            </div>
+
+            <p><strong>2. What does this code print?</strong></p>
+            <div style="background:#0F172A; border-radius:14px; padding:24px 30px; margin:22px 0 16px; max-width:900px; overflow-x:auto; box-shadow:0 8px 20px rgba(0,0,0,.18);">
+                <pre style="margin:0; font-family:'Courier New', monospace; font-size:16px; line-height:2; color:#E5E7EB; white-space:pre;">String a = new String("hi");
+String b = new String("hi");
+System.out.println((a == b) + " " + a.equals(b));</pre>
+            </div>
+            <ul>
+                <li>(A) <code>true true</code></li>
+                <li>(B) <code>true false</code></li>
+                <li>(C) <code>false true</code></li>
+                <li>(D) <code>false false</code></li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 2</summary>
+                    <p>C. They are two different objects with the same characters.</p>
+                </details>
+            </div>
+
+            <p><strong>3. Rewrite <code>!(x &gt; 5 &amp;&amp; y == 0)</code> without a <code>!</code> in front of parentheses.</strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 3</summary>
+                    <p><code>x &lt;= 5 || y != 0</code></p>
+                </details>
+            </div>
+
+            <p><strong>4. How many rows does a truth table need for three Boolean variables?</strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 4</summary>
+                    <p>8</p>
+                </details>
+            </div>
+
         </section>
 
         <section id="questions" class="lesson-section">
@@ -2403,6 +2833,29 @@ System.out.println(s1.equals(s2));  <span style="color:#6B7280;">// true — sam
                 the first Java statement that actually implements it: the
                 <strong>while loop</strong>.
             </p>
+
+            <h3>Learning Objectives</h3>
+
+            <p>By the end of this lesson, you should be able to:</p>
+
+            <table class="content-table">
+                <thead>
+                    <tr>
+                        <th>Objective</th>
+                        <th>What You Should Be Able to Do</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>2.7.A</td>
+                        <td>Identify when a repeating (iterative) process is needed to achieve a result.</td>
+                    </tr>
+                    <tr>
+                        <td>2.7.B</td>
+                        <td>Use <code>while</code> loops to represent repeating processes, and determine the result.</td>
+                    </tr>
+                </tbody>
+            </table>
 
             <div class="vocab-box">
                 <span class="vocab-label">Vocabulary</span>
@@ -2570,6 +3023,60 @@ System.out.println(s1.equals(s2));  <span style="color:#6B7280;">// true — sam
                 </p>
             </div>
 
+            <h3>Check Your Understanding</h3>
+
+            <p>Choose or write your answer, then open it to check.</p>
+
+            <p><strong>1. How many times does the loop body run?</strong></p>
+            <div style="background:#0F172A; border-radius:14px; padding:24px 30px; margin:22px 0 16px; max-width:900px; overflow-x:auto; box-shadow:0 8px 20px rgba(0,0,0,.18);">
+                <pre style="margin:0; font-family:'Courier New', monospace; font-size:16px; line-height:2; color:#E5E7EB; white-space:pre;">int k = 1;
+while (k &lt; 20) {
+    k = k * 3;
+}</pre>
+            </div>
+            <ul>
+                <li>(A) <code>2</code></li>
+                <li>(B) <code>3</code></li>
+                <li>(C) <code>4</code></li>
+                <li>(D) <code>19</code></li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 1</summary>
+                    <p>B. <code>k</code> becomes <code>3</code>, <code>9</code> and then <code>27</code>.</p>
+                </details>
+            </div>
+
+            <p><strong>2. When is the condition of a <code>while</code> loop checked?</strong></p>
+            <ul>
+                <li>(A) Only after the first pass</li>
+                <li>(B) Before each pass, including the first</li>
+                <li>(C) Only once</li>
+                <li>(D) Only after the loop ends</li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 2</summary>
+                    <p>B. So the body may run zero times.</p>
+                </details>
+            </div>
+
+            <p><strong>3. What causes an infinite loop?</strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 3</summary>
+                    <p>The loop condition never becomes <code>false</code>.</p>
+                </details>
+            </div>
+
+            <p><strong>4. What is wrong with this loop if it is meant to print 1 to 5? <code>int i = 1; while (i &lt; 5) { System.out.println(i); i++; }</code></strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 4</summary>
+                    <p>It is an off-by-one error: it stops after 4. Use <code>i &lt;= 5</code>.</p>
+                </details>
+            </div>
+
         </section>
 
         <section id="questions" class="lesson-section">
@@ -2695,6 +3202,25 @@ System.out.println(s1.equals(s2));  <span style="color:#6B7280;">// true — sam
                 loop needs — initialization, condition, and update — directly into its
                 header, which makes counting loops especially compact to read and write.
             </p>
+
+            <h3>Learning Objectives</h3>
+
+            <p>By the end of this lesson, you should be able to:</p>
+
+            <table class="content-table">
+                <thead>
+                    <tr>
+                        <th>Objective</th>
+                        <th>What You Should Be Able to Do</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>2.8.A</td>
+                        <td>Use <code>for</code> loops to represent repeating processes, and determine the result.</td>
+                    </tr>
+                </tbody>
+            </table>
 
             <div class="vocab-box">
                 <span class="vocab-label">Vocabulary</span>
@@ -2871,6 +3397,59 @@ System.out.println(s1.equals(s2));  <span style="color:#6B7280;">// true — sam
                 </p>
             </div>
 
+            <h3>Check Your Understanding</h3>
+
+            <p>Choose or write your answer, then open it to check.</p>
+
+            <p><strong>1. What does this loop print?</strong></p>
+            <div style="background:#0F172A; border-radius:14px; padding:24px 30px; margin:22px 0 16px; max-width:900px; overflow-x:auto; box-shadow:0 8px 20px rgba(0,0,0,.18);">
+                <pre style="margin:0; font-family:'Courier New', monospace; font-size:16px; line-height:2; color:#E5E7EB; white-space:pre;">for (int i = 2; i &lt;= 8; i += 3) {
+    System.out.print(i + " ");
+}</pre>
+            </div>
+            <ul>
+                <li>(A) <code>2 5 8 </code></li>
+                <li>(B) <code>2 5 </code></li>
+                <li>(C) <code>2 3 4 5 6 7 8 </code></li>
+                <li>(D) <code>5 8 11 </code></li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 1</summary>
+                    <p>A. <code>i</code> takes the values 2, 5 and 8.</p>
+                </details>
+            </div>
+
+            <p><strong>2. Which part of a <code>for</code> loop header runs only once?</strong></p>
+            <ul>
+                <li>(A) The Boolean expression</li>
+                <li>(B) The update</li>
+                <li>(C) The initialization</li>
+                <li>(D) All three</li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 2</summary>
+                    <p>C. Initialization happens before the first condition check.</p>
+                </details>
+            </div>
+
+            <p><strong>3. Rewrite <code>for (int i = 0; i &lt; 3; i++) { System.out.println(i); }</code> as a <code>while</code> loop.</strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 3</summary>
+                    <p><code>int i = 0; while (i &lt; 3) { System.out.println(i); i++; }</code></p>
+                </details>
+            </div>
+
+            <p><strong>4. In what order do the loop body, the update and the next condition check happen?</strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 4</summary>
+                    <p>Body, then update, then condition check.</p>
+                </details>
+            </div>
+
         </section>
 
         <section id="questions" class="lesson-section">
@@ -2999,6 +3578,25 @@ System.out.println(s1.equals(s2));  <span style="color:#6B7280;">// true — sam
                 Rather than introducing new syntax, this lesson is about recognizing these
                 patterns and understanding exactly why each one works.
             </p>
+
+            <h3>Learning Objectives</h3>
+
+            <p>By the end of this lesson, you should be able to:</p>
+
+            <table class="content-table">
+                <thead>
+                    <tr>
+                        <th>Objective</th>
+                        <th>What You Should Be Able to Do</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>2.9.A</td>
+                        <td>Write code for standard and original algorithms (without data structures), and determine their results.</td>
+                    </tr>
+                </tbody>
+            </table>
 
             <div class="tip-box">
                 <h3>⭐ Starr Tip</h3>
@@ -3320,6 +3918,54 @@ System.out.println(average);  <span style="color:#6B7280;">// 78.28571428571429<
                 </tbody>
             </table>
 
+            <h3>Check Your Understanding</h3>
+
+            <p>Choose or write your answer, then open it to check.</p>
+
+            <p><strong>1. Which condition checks whether <code>n</code> is divisible by 4?</strong></p>
+            <ul>
+                <li>(A) <code>n / 4 == 0</code></li>
+                <li>(B) <code>n % 4 == 0</code></li>
+                <li>(C) <code>4 % n == 0</code></li>
+                <li>(D) <code>n % 4 == 4</code></li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 1</summary>
+                    <p>B. A remainder of <code>0</code> means it divides evenly.</p>
+                </details>
+            </div>
+
+            <p><strong>2. For <code>int n = 582;</code>, what are the values of <code>n % 10</code> and <code>n / 10</code>?</strong></p>
+            <ul>
+                <li>(A) <code>5</code> and <code>82</code></li>
+                <li>(B) <code>2</code> and <code>58</code></li>
+                <li>(C) <code>8</code> and <code>5</code></li>
+                <li>(D) <code>2</code> and <code>58.2</code></li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 2</summary>
+                    <p>B. <code>% 10</code> gives the last digit and <code>/ 10</code> removes it.</p>
+                </details>
+            </div>
+
+            <p><strong>3. Why is it risky to start a maximum at <code>0</code>?</strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 3</summary>
+                    <p>If every value is negative, none is greater than <code>0</code>, so the result is wrong. Start with the first value.</p>
+                </details>
+            </div>
+
+            <p><strong>4. What two variables would you typically use to compute an average inside a loop?</strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 4</summary>
+                    <p>A running sum and a count of the values (unless the count is already known).</p>
+                </details>
+            </div>
+
         </section>
 
         <section id="questions" class="lesson-section">
@@ -3455,6 +4101,25 @@ System.out.println(average);  <span style="color:#6B7280;">// 78.28571428571429<
                 substring at each position, and either check a condition, keep a running
                 count, or build a new string depending on what the algorithm needs to do.
             </p>
+
+            <h3>Learning Objectives</h3>
+
+            <p>By the end of this lesson, you should be able to:</p>
+
+            <table class="content-table">
+                <thead>
+                    <tr>
+                        <th>Objective</th>
+                        <th>What You Should Be Able to Do</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>2.10.A</td>
+                        <td>Write code for standard and original algorithms involving strings, and determine their results.</td>
+                    </tr>
+                </tbody>
+            </table>
 
             <div class="tip-box">
                 <h3>📘 Traversing a String</h3>
@@ -3745,6 +4410,62 @@ System.out.println(reversed);  <span style="color:#6B7280;">// "olleh"</span></p
                 </tbody>
             </table>
 
+            <h3>Check Your Understanding</h3>
+
+            <p>Choose or write your answer, then open it to check.</p>
+
+            <p><strong>1. Which expression gets the single character at index <code>i</code> of the <code>String</code> <code>s</code>?</strong></p>
+            <ul>
+                <li>(A) <code>s.substring(i)</code></li>
+                <li>(B) <code>s.substring(i, i)</code></li>
+                <li>(C) <code>s.substring(i, i + 1)</code></li>
+                <li>(D) <code>s.indexOf(i)</code></li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 1</summary>
+                    <p>C. The end index is not included.</p>
+                </details>
+            </div>
+
+            <p><strong>2. What does this code print?</strong></p>
+            <div style="background:#0F172A; border-radius:14px; padding:24px 30px; margin:22px 0 16px; max-width:900px; overflow-x:auto; box-shadow:0 8px 20px rgba(0,0,0,.18);">
+                <pre style="margin:0; font-family:'Courier New', monospace; font-size:16px; line-height:2; color:#E5E7EB; white-space:pre;">String s = "abc";
+String r = "";
+for (int i = 0; i &lt; s.length(); i++) {
+    r = s.substring(i, i + 1) + r;
+}
+System.out.println(r);</pre>
+            </div>
+            <ul>
+                <li>(A) <code>abc</code></li>
+                <li>(B) <code>cba</code></li>
+                <li>(C) <code>c</code></li>
+                <li>(D) <code>aabbcc</code></li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 2</summary>
+                    <p>B. Each new character is placed in front.</p>
+                </details>
+            </div>
+
+            <p><strong>3. When searching for two-character substrings with <code>s.substring(i, i + 2)</code>, what is the last valid value of <code>i</code>?</strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 3</summary>
+                    <p><code>s.length() - 2</code></p>
+                </details>
+            </div>
+
+            <p><strong>4. Which method should you use to compare two substrings for the same characters?</strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 4</summary>
+                    <p><code>equals</code></p>
+                </details>
+            </div>
+
         </section>
 
         <section id="questions" class="lesson-section">
@@ -3889,6 +4610,25 @@ System.out.println(reversed);  <span style="color:#6B7280;">// "olleh"</span></p
                 understanding exactly how execution flows through one is the core skill
                 this lesson builds.
             </p>
+
+            <h3>Learning Objectives</h3>
+
+            <p>By the end of this lesson, you should be able to:</p>
+
+            <table class="content-table">
+                <thead>
+                    <tr>
+                        <th>Objective</th>
+                        <th>What You Should Be Able to Do</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>2.11.A</td>
+                        <td>Write code that represents nested iteration, and determine the result.</td>
+                    </tr>
+                </tbody>
+            </table>
  
             <div class="vocab-box">
                 <span class="vocab-label">Vocabulary</span>
@@ -4152,7 +4892,62 @@ System.out.println(reversed);  <span style="color:#6B7280;">// "olleh"</span></p
                     iterations one by one to get the true total.
                 </p>
             </div>
- 
+
+            <h3>Check Your Understanding</h3>
+
+            <p>Choose or write your answer, then open it to check.</p>
+
+            <p><strong>1. How many stars are printed?</strong></p>
+            <div style="background:#0F172A; border-radius:14px; padding:24px 30px; margin:22px 0 16px; max-width:900px; overflow-x:auto; box-shadow:0 8px 20px rgba(0,0,0,.18);">
+                <pre style="margin:0; font-family:'Courier New', monospace; font-size:16px; line-height:2; color:#E5E7EB; white-space:pre;">for (int r = 0; r &lt; 3; r++) {
+    for (int c = 0; c &lt; 4; c++) {
+        System.out.print("*");
+    }
+}</pre>
+            </div>
+            <ul>
+                <li>(A) <code>7</code></li>
+                <li>(B) <code>12</code></li>
+                <li>(C) <code>16</code></li>
+                <li>(D) <code>20</code></li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 1</summary>
+                    <p>B. The inner loop runs 4 times for each of 3 outer passes.</p>
+                </details>
+            </div>
+
+            <p><strong>2. In a nested loop, what happens before the outer loop moves to its next pass?</strong></p>
+            <ul>
+                <li>(A) The inner loop runs once</li>
+                <li>(B) The inner loop completes all of its passes</li>
+                <li>(C) The inner loop is skipped</li>
+                <li>(D) The program ends</li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 2</summary>
+                    <p>B. The inner loop finishes completely each time.</p>
+                </details>
+            </div>
+
+            <p><strong>3. How many times does the inner body run in <code>for (int i = 1; i &lt;= 4; i++) { for (int j = 1; j &lt;= i; j++) { ... } }</code>?</strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 3</summary>
+                    <p>10 times (1 + 2 + 3 + 4).</p>
+                </details>
+            </div>
+
+            <p><strong>4. When printing a grid, where should the <code>System.out.println()</code> that ends each row go?</strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 4</summary>
+                    <p>Inside the outer loop, after the inner loop.</p>
+                </details>
+            </div>
+
         </section>
  
         <section id="questions" class="lesson-section">
@@ -4291,6 +5086,25 @@ System.out.println(reversed);  <span style="color:#6B7280;">// "olleh"</span></p
                 and design skill. This lesson introduces a straightforward, informal
                 way to do that counting.
             </p>
+
+            <h3>Learning Objectives</h3>
+
+            <p>By the end of this lesson, you should be able to:</p>
+
+            <table class="content-table">
+                <thead>
+                    <tr>
+                        <th>Objective</th>
+                        <th>What You Should Be Able to Do</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>2.12.A</td>
+                        <td>Calculate statement execution counts and informally compare the run time of iterative statements.</td>
+                    </tr>
+                </tbody>
+            </table>
  
             <div class="vocab-box">
                 <span class="vocab-label">Vocabulary</span>
@@ -4584,7 +5398,62 @@ System.out.println(reversed);  <span style="color:#6B7280;">// "olleh"</span></p
                     you're not expected to derive a precise formula for every loop.
                 </p>
             </div>
- 
+
+            <h3>Check Your Understanding</h3>
+
+            <p>Choose or write your answer, then open it to check.</p>
+
+            <p><strong>1. How many times does the body of <code>for (int i = 0; i &lt; 12; i += 4)</code> run?</strong></p>
+            <ul>
+                <li>(A) <code>2</code></li>
+                <li>(B) <code>3</code></li>
+                <li>(C) <code>4</code></li>
+                <li>(D) <code>12</code></li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 1</summary>
+                    <p>B. <code>i</code> is 0, 4 and 8.</p>
+                </details>
+            </div>
+
+            <p><strong>2. How many times does the inner body run?</strong></p>
+            <div style="background:#0F172A; border-radius:14px; padding:24px 30px; margin:22px 0 16px; max-width:900px; overflow-x:auto; box-shadow:0 8px 20px rgba(0,0,0,.18);">
+                <pre style="margin:0; font-family:'Courier New', monospace; font-size:16px; line-height:2; color:#E5E7EB; white-space:pre;">for (int i = 0; i &lt; 5; i++) {
+    for (int j = 0; j &lt; 2; j++) {
+        System.out.println(j);
+    }
+}</pre>
+            </div>
+            <ul>
+                <li>(A) <code>5</code></li>
+                <li>(B) <code>7</code></li>
+                <li>(C) <code>10</code></li>
+                <li>(D) <code>25</code></li>
+            </ul>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 2</summary>
+                    <p>C. 5 outer passes times 2 inner passes.</p>
+                </details>
+            </div>
+
+            <p><strong>3. What is a statement execution count?</strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 3</summary>
+                    <p>The number of times a statement is executed by the program.</p>
+                </details>
+            </div>
+
+            <p><strong>4. How many times does <code>n *= 2;</code> run in <code>int n = 1; while (n &lt; 40) { n *= 2; }</code>?</strong></p>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Show answer to question 4</summary>
+                    <p>6 times (n becomes 2, 4, 8, 16, 32, 64).</p>
+                </details>
+            </div>
+
         </section>
  
         <section id="questions" class="lesson-section">

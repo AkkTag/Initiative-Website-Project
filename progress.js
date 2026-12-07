@@ -236,7 +236,9 @@
             const done = Progress.lessonsDone(unit);
             const total = Progress.lessonTotal(unit);
             const hasTest = !!(window.Vocab && Vocab.pairsForUnit(unit).length >= 2);
-            const status = !hasTest ? "Coming soon"
+            const hasNoUnitTest = unit === "Unit 0";
+            const status = hasNoUnitTest ? "No unit test for this unit"
+                : !hasTest ? "Coming soon"
                 : result ? `Best: ${result.best}/${result.total}`
                 : Progress.allLessonsDone(unit) ? "Ready when you are!"
                 : `${done}/${total} lessons done`;
