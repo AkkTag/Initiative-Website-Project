@@ -438,8 +438,8 @@ lessonContentData["Unit 1"] = {
             <div class="tip-box">
                 <h3>🚫 Exclusion Statement</h3>
                 <p>
-                    The other four primitive data types in Java —
-                    <code>long</code>, <code>short</code>, <code>byte</code>, and
+                    The other five primitive data types in Java —
+                    <code>long</code>, <code>short</code>, <code>byte</code>, <code>float</code>, and
                     <code>char</code> — are outside the scope of the AP Computer Science A
                     course and exam. You won't be tested on them, so this course focuses
                     only on <code>int</code>, <code>double</code>, and <code>boolean</code>.
@@ -578,7 +578,7 @@ lessonContentData["Unit 1"] = {
                     <p>
                         The AP CSA course and exam only cover <code>int</code>,
                         <code>double</code>, and <code>boolean</code> among the primitive
-                        types. <code>long</code>, <code>short</code>, <code>byte</code>, and
+                        types. <code>long</code>, <code>short</code>, <code>byte</code>, <code>float</code>, and
                         <code>char</code> exist in Java but are explicitly outside the scope
                         of this course.
                     </p>
@@ -3937,12 +3937,11 @@ n++;</pre>
             <div class="tip-box">
                 <h3>🚫 Exclusion Statement</h3>
                 <p>
-                    Designing and implementing relationships involving the
-                    <code>Object</code> class are outside the scope of the AP Computer
+                    Designing and implementing inheritance relationships are
+                    outside the scope of the AP Computer
                     Science A course and exam. You're expected to understand that Java
                     classes ultimately relate back to <code>Object</code>, but you are
-                    not expected to design inheritance relationships that specifically
-                    rely on detailed behavior from <code>Object</code> itself.
+                    not expected to design inheritance relationships of your own.
                 </p>
             </div>
 
@@ -5209,6 +5208,13 @@ System.out.println(s.length());</pre>
                 What changes is the behavior in the subclass.
             </p>
 
+            <div class="tip-box">
+                <h3>🚫 Exclusion Statement</h3>
+                <p>
+                    Overriding the <code>toString</code> method of a class is outside the scope of the AP Computer Science A course and exam.
+                </p>
+            </div>
+
             <h3>Inheritance and the String Class</h3>
 
             <p>
@@ -5218,18 +5224,19 @@ System.out.println(s.length());</pre>
                 almost like a special built-in type.
             </p>
 
-            <p>
-                The AP Computer Science A guide includes an <strong>Exclusion Statement</strong> here:
-                designing and implementing relationships involving the <code>String</code> class is outside
-                the scope of the AP Computer Science A course and exam description.
-            </p>
-
             <div class="tip-box">
                 <h3>⭐ Starr Tip</h3>
                 <p>
                     For AP CSA, focus on how to use String methods and interpret String
                     behavior. You are expected to understand Strings as objects, but not to
                     build custom inheritance relationships around the String class itself.
+                </p>
+            </div>
+
+            <div class="tip-box">
+                <h3>🚫 Exclusion Statement</h3>
+                <p>
+                    Using the <code>equals</code> method to compare one <code>String</code> object with an object of a type other than <code>String</code> is outside the scope of the AP Computer Science A course and exam.
                 </p>
             </div>
 
